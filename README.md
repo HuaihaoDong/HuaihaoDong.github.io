@@ -1,4 +1,4 @@
-# Tiger Captain
+# Captain Tiger
 
 董怀昊的个人网站，记录户外活动、运动与日常生活。
 

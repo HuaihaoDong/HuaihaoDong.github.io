@@ -3,11 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>足球 | Tiger Captain</title>
-<meta name="description" content="董怀昊（Tiger Captain）的足球世界：精彩瞬间、最好的搭档与队友、正赛与友谊赛记录。">
+<title>足球 | Captain Tiger</title>
+<meta name="description" content="董怀昊（Captain Tiger）的足球世界：精彩瞬间、最好的搭档与队友、正赛与友谊赛记录。">
 <link rel="stylesheet" href="common.css">
 <link rel="stylesheet" href="tiger.css?v=20261028v7">
-<link rel="stylesheet" href="album.css">
+<link rel="stylesheet" href="album.css?v=field2">
 <style>
   :root {
     --bg: #0B1120; --panel: #141d33; --panel-2: #1a2540;
@@ -125,10 +125,11 @@
     .match-grid { grid-template-columns: 1fr; }
   }
 </style>
+<link rel="icon" type="image/svg+xml" href="/tiger-icon.svg">
 </head>
 <body>
 <header class="navbar" id="navbar">
-  <a class="nav-logo" href="index.html">Tiger Captain</a>
+  <a class="nav-logo" href="index.html">Captain Tiger</a>
   <nav class="nav-links" id="navLinks">
     <a class="nav-item" href="index.html">首页</a>
     <div class="nav-item nav-dropdown" id="aboutDropdown">
@@ -137,7 +138,7 @@
         <a href="about.html#who">何方神圣</a>
         <a href="about.html#leader">烛逢老虎领队</a>
         <a href="about.html#hobby">兴趣爱好</a>
-        <a href="about.html#research">科研</a>
+
         <a href="about.html#friends">有趣的人</a>
       </div>
     </div>
@@ -154,7 +155,7 @@
       <a href="about.html#who">何方神圣</a>
       <a href="about.html#leader">烛逢老虎领队</a>
       <a href="about.html#hobby">兴趣爱好</a>
-      <a href="about.html#research">科研</a>
+
       <a href="about.html#friends">有趣的人</a>
     </div>
     <a href="tools.html">工具箱</a>
@@ -191,7 +192,7 @@
   </section>
 
   <!-- 比赛 -->
-  <section class="fb-block">
+  <section class="fb-block" hidden>
     <h2 class="fb-title"><span class="en">MATCHES</span>比赛记录</h2>
     <div class="match-cat" id="officialBox"></div>
     <div id="friendlyBox"></div>
@@ -200,7 +201,7 @@
 
 <script src="nav.js"></script>
 <script src="tiger.js?v=20261028v7"></script>
-<script src="album.js"></script>
+<script src="album.js?v=field2"></script>
 <script>
 (function () {
   var topStrip = document.getElementById('topStrip');
@@ -309,6 +310,7 @@
     .then(function (matches) {
       var official = matches.filter(function (m) { return m.category === 'official'; });
       var friendly = matches.filter(function (m) { return m.category !== 'official'; });
+      officialBox.parentElement.hidden = !matches.length; officialBox.hidden = !official.length; friendlyBox.hidden = !friendly.length;
       officialBox.innerHTML = '<h3 class="team-name"><span class="mark">🏆</span>正赛</h3>'
         + (official.length
             ? '<div class="match-grid">' + official.map(matchCardHTML).join('') + '</div>'

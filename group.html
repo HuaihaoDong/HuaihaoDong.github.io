@@ -3,11 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>我的小组 | Tiger Captain</title>
-<meta name="description" content="老虎（Tiger Captain）的小组：烛逢报名小程序 + 微信群「老虎朋友们的快乐老家」。">
+<title>我的小组 | Captain Tiger</title>
+<meta name="description" content="老虎（Captain Tiger）的小组：烛逢报名小程序 + 微信群「老虎朋友们的快乐老家」。">
 <link rel="stylesheet" href="common.css">
 <link rel="stylesheet" href="tiger.css?v=20261028v7">
-<link rel="stylesheet" href="album.css">
+<link rel="stylesheet" href="album.css?v=field2">
 <link rel="stylesheet" href="leaders.css?v=20261021c">
 <style>
   :root {
@@ -154,11 +154,13 @@
     .block { padding: 20px 18px 22px; }
     .qr-wrap { justify-content: center; }
   }
+.shortcuts{display:flex;flex-wrap:wrap;gap:9px;margin:18px 0 30px}.shortcuts a{padding:10px 15px;border-radius:12px;color:#efcea0;background:#19283e}.shortcuts a:first-child{background:#ebc58d;color:#102037}.block-title{scroll-margin-top:95px}
 </style>
+<link rel="icon" type="image/svg+xml" href="/tiger-icon.svg">
 </head>
 <body>
 <header class="navbar" id="navbar">
-  <a class="nav-logo" href="index.html">Tiger Captain</a>
+  <a class="nav-logo" href="index.html">Captain Tiger</a>
   <nav class="nav-links" id="navLinks">
     <a class="nav-item" href="index.html">首页</a>
     <div class="nav-item nav-dropdown" id="aboutDropdown">
@@ -167,7 +169,7 @@
         <a href="about.html#who">何方神圣</a>
         <a href="about.html#leader">烛逢老虎领队</a>
         <a href="about.html#hobby">兴趣爱好</a>
-        <a href="about.html#research">科研</a>
+
         <a href="about.html#friends">有趣的人</a>
       </div>
     </div>
@@ -184,7 +186,7 @@
       <a href="about.html#who">何方神圣</a>
       <a href="about.html#leader">烛逢老虎领队</a>
       <a href="about.html#hobby">兴趣爱好</a>
-      <a href="about.html#research">科研</a>
+
       <a href="about.html#friends">有趣的人</a>
     </div>
     <a href="tools.html">工具箱</a>
@@ -197,6 +199,7 @@
   <h1 class="page-title">我的小组</h1>
   <p class="page-sub">一块疯，一起野，一同遇见，一并自由！</p>
 
+  <nav aria-label="小组快捷入口" class="shortcuts"><a href="/trips/1226/" id="tripShortcut">长白山手册 ↗</a><a href="#trips">小组活动</a><a href="#friends-home">快乐老家</a><a href="hujia.html">虎家</a><a href="#leadersTitle">认识领队</a><a href="group-fund.html">共建记录</a></nav>
   <!-- 第一部分：烛逢小程序 -->
   <section class="block">
     <h2 class="block-title">加入老虎小组：重要的是认识新朋友，顺便享最高折扣</h2>
@@ -327,7 +330,7 @@
   <!-- 第三部分：小组活动（封面卡片 → 详情子页面） -->
   <section class="block">
     <h2 class="block-title" id="trips">小组活动</h2>
-    <a class="fund-entry" style="margin-bottom:18px" href="/trips/1226/"><span><strong>12.26–27 · 雪后长白山</strong><span>抢票提醒、每日行程与行李清单</span></span><span aria-hidden="true">↗</span></a>
+    <a class="fund-entry" style="margin-bottom:18px" href="/trips/1226/"><span><strong>12.26–27 · 雪后长白山</strong><span>集合时间、订单核对与行李清单</span></span><span aria-hidden="true">↗</span></a>
     <p class="ge-desc">组里自己约的局，一样值得记下来。</p>
     <div id="groupEvents"></div>
   </section>
@@ -335,7 +338,7 @@
 
 <script src="nav.js"></script>
 <script src="tiger.js?v=20261028v7"></script>
-<script src="album.js"></script>
+<script src="album.js?v=field2"></script>
 <script src="leaders.js?v=20261021"></script>
 <script>
 /* 海报与群二维码：单击放大（右键/长按保存仍是浏览器原生行为） */
@@ -391,5 +394,6 @@
     });
 })();
 </script>
+<script>if(Date.now()>=Date.parse('2026-12-28T00:00:00+08:00')){document.querySelector('#tripShortcut').textContent='长白山回顾 ↗';document.querySelector('a.fund-entry[href="/trips/1226/"] strong + span').textContent='往期手册 · 行程留存'}</script>
 </body>
 </html>

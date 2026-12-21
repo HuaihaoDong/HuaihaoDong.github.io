@@ -18,11 +18,16 @@
     ['review', '评价'], ['other', '其他']
   ];
   var params = new URLSearchParams(window.location.search);
-  var section = params.get('section') === 'outdoors' ? 'outdoors' : 'life';
+  var section = params.get('section') === 'life' ? 'life' : 'outdoors';
   var filterOptions = page === 'voices' ? messageTypes : sections[section];
   var query = (params.get('q') || '').trim();
   var category = resolveCategory(params.get('category') || 'all', filterOptions);
-  if (page === 'library') { document.querySelector('h1').textContent = section === 'outdoors' ? '户外资料库' : '吃喝玩乐'; document.title = (section === 'outdoors' ? '户外资料库' : '吃喝玩乐') + ' | 虎家'; }
+  if (page === 'library') {
+    var life = section === 'life';
+    document.getElementById('lifeHeading').hidden = !life;
+    document.getElementById('lifePanel').hidden = !life;
+    document.getElementById('field').hidden = life;
+    document.querySelector('h1').textContent = section === 'outdoors' ? '户外资料库' : '周末去哪儿'; document.title = (section === 'outdoors' ? '户外资料库' : '周末去哪儿') + ' | 虎家'; }
   document.querySelectorAll('.h-nav a').forEach(function (link) {
     var destination = new URL(link.href);
     if (destination.pathname === window.location.pathname &&
@@ -59,6 +64,7 @@
     if (aboutMenu && !aboutMenu.contains(event.target)) aboutMenu.classList.remove('open');
     if (mobileMenu && !mobileMenu.contains(event.target) && !menuButton.contains(event.target)) mobileMenu.classList.remove('open');
   });
+  if (page === 'library' && section === 'outdoors') return;
   var data = null;
   var loading = false;
   var search = document.getElementById('hujiaSearch');
@@ -205,10 +211,10 @@
     var available = data.entries.filter(function (entry) { return entry.section === section; });
     var results = available.filter(entryMatches);
     if (!available.length && !query && category === 'all') {
-      target.appendChild(empty('第一份分享，正在路上', section === 'outdoors'
+      target.appendChild(empty('周末想去哪里逛逛？', section === 'outdoors'
         ? '路线、装备、知识与运动体验，会随着大家的分享慢慢补充。'
-        : '好吃的、好看的、好玩的，会随着大家的分享慢慢补充。'));
-      setStatus('resultStatus', '内容正在整理，欢迎以后再来看看。');
+        : '有喜欢的小店、散步路线或雨天能去的室内场馆，可以把地点、人均花费和体验发给老虎，记得说说是否愿意署名公开。'));
+      setStatus('resultStatus', '');
     } else if (!results.length) {
       target.appendChild(empty('暂时没有找到相关内容', '可以换个关键词，或选择“全部”再看看。'));
       setStatus('resultStatus', '没有匹配的内容');
@@ -257,7 +263,7 @@
       return haystack.indexOf(query.toLocaleLowerCase()) !== -1;
     });
     if (!data.messages.length && !query && category === 'all') {
-      target.appendChild(empty('想说的话，慢慢聊', '活动愿望、建议、批评和评价，都可以留在这里。整理好的留言和老虎的回复，会一起展示。'));
+      target.appendChild(empty('想说的话，慢慢聊', '想法可以直接告诉老虎。想只聊聊、不公开，也完全可以。'));
       setStatus('messageStatus', '留言正在整理，之后会陆续补充。');
     } else if (!results.length) {
       target.appendChild(empty('暂时没有找到相关留言', '可以换个关键词，或选择“全部”再看看。'));
@@ -297,7 +303,7 @@
     }
     var encounters = document.getElementById('encounterList');
     if (encounters) {
-      encounters.replaceChildren();
+      encounters.closest('section').hidden = !data.encounters.length; encounters.replaceChildren();
       // No encounter statistics have been supplied. A future schema must retain
       // the confirmed activity-based unit and the actual coverage period.
       encounters.appendChild(empty('一起走过的活动，慢慢记下来', '相遇按活动次数记录，不按天数累计。记录还在整理，确认后再和大家分享。'));
@@ -391,6 +397,9 @@
           if (!Array.isArray(result[key])) throw new Error('Invalid hujia content');
         });
         data = result;
+        if(page==='library'&&!data.entries.some(e=>e.section===section) || page==='voices'&&!data.messages.length){
+          document.querySelectorAll('label[for=hujiaSearch],#hujiaSearch,.h-filters,aside').forEach(e=>e.style.display='none');
+        }
         renderSearchResults();
         renderFriends();
         renderRecent();

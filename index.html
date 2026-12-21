@@ -38,7 +38,7 @@
     text-align: center;
     pointer-events: none;
   }
-  .info h2 {
+  .info h1 {
     font-size: 22px;
     font-weight: 500;
     letter-spacing: 8px;
@@ -54,8 +54,8 @@
   }
   .info .name-link, .info .leader-link { pointer-events: auto; }
   .name-link { display: inline-block; text-decoration: none; color: inherit; }
-  .name-link h2 { transition: color .15s; }
-  .name-link:hover h2 { color: #c9a26b; }
+  .name-link h1 { transition: color .15s; }
+  .name-link:hover h1 { color: #c9a26b; }
   .leader-link {
     display: inline-block;
     margin-top: 14px;
@@ -90,7 +90,7 @@
   }
   @media (max-width: 600px) {
     .info { bottom: 32px; }
-    .info h2 { font-size: 20px; letter-spacing: 6px; }
+    .info h1 { font-size: 20px; letter-spacing: 6px; }
   }
   @media (max-width: 600px) and (orientation: portrait) {
     #stage { cursor: default; }
@@ -105,7 +105,7 @@
   }
   @media (max-height: 559px) and (max-width: 900px) {
     .info { bottom: 18px; }
-    .info h2 { font-size: 18px; letter-spacing: 5px; }
+    .info h1 { font-size: 18px; letter-spacing: 5px; }
     .info .role { margin-top: 6px; font-size: 12px; }
     .info .leader-link { margin-top: 10px; }
     .info .links { margin-top: 10px; }
@@ -114,6 +114,7 @@
     .info { top: auto; bottom: max(20px, env(safe-area-inset-bottom)); }
   }
 </style>
+<link rel="icon" type="image/svg+xml" href="/tiger-icon.svg">
 </head>
 <body data-cover>
 <header class="navbar" id="navbar">
@@ -126,7 +127,7 @@
         <a href="about.html#who">何方神圣</a>
         <a href="about.html#leader">烛逢老虎领队</a>
         <a href="about.html#hobby">兴趣爱好</a>
-        <a href="about.html#research">科研</a>
+
         <a href="about.html#friends">有趣的人</a>
       </div>
     </div>
@@ -143,7 +144,7 @@
       <a href="about.html#who">何方神圣</a>
       <a href="about.html#leader">烛逢老虎领队</a>
       <a href="about.html#hobby">兴趣爱好</a>
-      <a href="about.html#research">科研</a>
+
       <a href="about.html#friends">有趣的人</a>
     </div>
     <a href="tools.html">工具箱</a>
@@ -154,7 +155,7 @@
 <canvas id="sky" aria-hidden="true"></canvas>
 <canvas id="stage" role="img" aria-label="Captain Tiger 粒子文字"></canvas>
 <div class="info">
-  <a class="name-link" href="about.html#who"><h2>董怀昊</h2></a>
+  <a class="name-link" href="about.html#who"><h1>董怀昊</h1></a>
   <p class="role">北京航空航天大学</p>
   <a class="leader-link" href="about.html#leader">烛逢领队 · 老虎</a>
   <div class="links">

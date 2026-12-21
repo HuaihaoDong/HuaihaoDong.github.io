@@ -3,11 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>活动详情 | Tiger Captain</title>
-<meta name="description" content="烛逢户外领队 Tiger Captain 的活动记录：路线、天气、心得与影像。">
+<title>活动详情 | Captain Tiger</title>
+<meta name="description" content="烛逢户外领队 Captain Tiger 的活动记录：路线、天气、心得与影像。">
 <link rel="stylesheet" href="common.css">
 <link rel="stylesheet" href="tiger.css?v=20261028v7">
-<link rel="stylesheet" href="album.css">
+<link rel="stylesheet" href="album.css?v=field2">
 <style>
   :root {
     --bg: #0B1120; --panel: #141d33; --panel-2: #1a2540;
@@ -109,10 +109,11 @@
     .match-score .ms-num { font-size: 34px; padding: 6px 18px; }
   }
 </style>
+<link rel="icon" type="image/svg+xml" href="/tiger-icon.svg">
 </head>
 <body>
 <header class="navbar" id="navbar">
-  <a class="nav-logo" href="index.html">Tiger Captain</a>
+  <a class="nav-logo" href="index.html">Captain Tiger</a>
   <nav class="nav-links" id="navLinks">
     <a class="nav-item" href="index.html">首页</a>
     <div class="nav-item nav-dropdown" id="aboutDropdown">
@@ -121,7 +122,7 @@
         <a href="about.html#who">何方神圣</a>
         <a href="about.html#leader">烛逢老虎领队</a>
         <a href="about.html#hobby">兴趣爱好</a>
-        <a href="about.html#research">科研</a>
+
         <a href="about.html#friends">有趣的人</a>
       </div>
     </div>
@@ -138,7 +139,7 @@
       <a href="about.html#who">何方神圣</a>
       <a href="about.html#leader">烛逢老虎领队</a>
       <a href="about.html#hobby">兴趣爱好</a>
-      <a href="about.html#research">科研</a>
+
       <a href="about.html#friends">有趣的人</a>
     </div>
     <a href="tools.html">工具箱</a>
@@ -153,7 +154,7 @@
 
 <script src="nav.js"></script>
 <script src="tiger.js?v=20261028v7"></script>
-<script src="album.js"></script>
+<script src="album.js?v=field2"></script>
 <script>
 (function () {
   var box = document.getElementById('detail');
@@ -163,6 +164,7 @@
   var dataFile = params.get('data') || 'activities.json?v=20261024jinhaihu';
   var backHref = params.get('back') || 'story.html';
   var backLabels = {
+    'hujia-library.html?section=outdoors#routes':'返回户外路线',
     'trek.html': '返回重装徒步',
     'football.html': '返回足球',
     'group.html': '返回我的小组',
@@ -171,7 +173,7 @@
     'clubs.html?club=luotuo': '返回骆驼社活动'
   };
   var back = document.getElementById('backLink');
-  back.href = backHref;
+  back.href = Object.prototype.hasOwnProperty.call(backLabels,backHref) ? backHref : 'story.html';
   back.textContent = '← ' + (backLabels[backHref] || '返回故事列表');
 
   function fmtDate(d) { return d.replace(/-/g, '.'); }
@@ -210,8 +212,10 @@
       : '<div class="cover-ph">封面待补充</div>';
 
     var photoList = (act.photos || []).map(photoInfo).filter(function (x) { return x; });
+    var batchSize=48, pageNo=Math.max(1,Math.min(Math.ceil(photoList.length/batchSize),parseInt(params.get('p'),10)||1));
+    var start=(pageNo-1)*batchSize;
     var photos = photoList.length
-      ? photoList.map(function (p, i) {
+      ? photoList.slice(start,start+batchSize).map(function (p, i) { i+=start;
           return '<div class="ph-item"><img src="' + p.thumb + '" data-full="' + p.src + '" alt="' + act.title + ' 照片 ' + (i + 1) + '" loading="lazy"></div>';
         }).join('')
       : '<div class="detail-empty">照片待补充</div>';
@@ -224,8 +228,8 @@
     var meta = '';
     if (act.date) meta += '<span class="tag">📅 ' + fmtDate(act.date) + (act.endDate ? ' — ' + fmtDate(act.endDate) : '') + '</span>';
     if (act.opponent) meta += '<span class="tag">⚔ ' + act.opponent + '</span>';
-    if (act.location) meta += '<span class="tag">📍 ' + act.location + '</span>';
-    if (act.weather) meta += '<span class="tag">🌤 ' + act.weather + '</span>';
+    if (act.location && !act.location.includes("待补充")) meta += '<span class="tag">📍 ' + act.location + '</span>';
+    if (act.weather && !act.weather.includes("待补充")) meta += '<span class="tag">🌤 ' + act.weather + '</span>';
 
     // 比分（足球比赛）："3:1" → 大比分展示
     var score = '';
@@ -244,14 +248,28 @@
       + '<h1 class="detail-title">' + act.title + '</h1>'
       + score
       + '<div class="detail-meta">' + meta + '</div>'
-      + (act.note ? '<div class="detail-note">' + noteHTML(act.note) + '</div>' : '')
-      + '<div class="detail-sub">照片' + (photoList.length ? ' · ' + photoList.length + ' 张' : '') + '</div>'
-      + '<div class="detail-photos">' + photos + '</div>'
-      + '<div class="detail-sub">视频</div>'
-      + '<div class="detail-videos">' + videos + '</div>'
+      + (act.note && !act.note.includes('待补充') ? '<div class="detail-note">' + noteHTML(act.note) + '</div>' : '')
+      + (photoList.length ? '<div class="detail-sub">照片' + (photoList.length ? ' · ' + photoList.length + ' 张' : '') + '</div>'
+      + '<div class="detail-photos">' + photos + '</div>' : '')
+      + (act.videos && act.videos.some(videoHTML) ? '<div class="detail-sub">视频</div><div class="detail-videos">' + videos + '</div>' : '')
       + '</div></article>';
 
-    Album.init(box.querySelector('.detail-photos'), { masonry: true });
+    var wall=box.querySelector('.detail-photos');
+    if(!wall)return;
+    wall.id='photos'; wall.style.scrollMarginTop='90px';
+    Album.init(wall,{masonry:true,offset:start,all:photoList.length>batchSize?photoList:null});
+    if(photoList.length>batchSize){
+      var nav=document.createElement('nav'); nav.className='pages';nav.setAttribute('aria-label','相册分页');
+      var url=new URL(location.href);url.hash='photos';
+      for(let i=1;i<=Math.ceil(photoList.length/batchSize);i++){
+        var a=document.createElement('a');url.searchParams.set('p',i);a.href=url.href;a.textContent=i;
+        a.title='照片 '+((i-1)*batchSize+1)+'–'+Math.min(i*batchSize,photoList.length);
+        if(i===pageNo)a.setAttribute('aria-current','page');nav.append(a);
+      }
+      wall.before(nav);wall.after(nav.cloneNode(true));
+      if(location.hash==='#photos')requestAnimationFrame(()=>nav.scrollIntoView());
+    }
+    var top=document.createElement('a');top.href='#photos';top.className='album-top';top.textContent='↑ 相册顶部';wall.after(top);
   }
 
   fetch(dataFile)

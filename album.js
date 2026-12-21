@@ -23,11 +23,11 @@
     div.innerHTML = '<div class="lb-stage" id="lbStage">'
       + '<div class="lb-zoom" id="lbZoom"><img class="lb-img" id="lbImg" alt=""></div>'
       + '<div class="lb-loading" id="lbLoading">加载中…</div>'
-      + '<div class="lb-error" id="lbError">图片加载失败</div>'
+      + '<div class="lb-error" id="lbError">图片加载失败 <button type="button" id="retryFull">再试一次</button></div>'
       + '<button class="lb-close" id="lbClose" aria-label="关闭">×</button>'
       + '<button class="lb-prev" id="lbPrev" aria-label="上一张">‹</button>'
       + '<button class="lb-next" id="lbNext" aria-label="下一张">›</button>'
-      + '<div class="lb-counter" id="lbCounter">1 / 1</div>'
+      + '<button type="button" id="fullButton">加载高清</button><a id="originalPhoto" target="_blank" rel="noopener">原图 ↗</a><div class="lb-counter" id="lbCounter">1 / 1</div>'
       + '</div>';
     document.body.appendChild(div);
     lb = div;
@@ -44,7 +44,7 @@
   }
 
   // —— 状态 ——
-  var seq = [];
+  var seq = [], returnTo;
   var idx = 0;
   var open = false;
   var swipeStart = null;
@@ -98,23 +98,33 @@
 
   function showImage() {
     var el = seq[idx];
-    lbImg.src = fullSrc(el);
+    document.getElementById('originalPhoto').href = fullSrc(el);
+    var preview=el.getAttribute('data-preview')||el.getAttribute('src');
+    if(!returnTo.closest('.detail-photos,.strip,.fit-wall') || !/^(pics[234]?|photos)\//.test(fullSrc(el)))preview=null;
+    if(preview && preview!==fullSrc(el)){
+      lbImg.src=preview;
+      lbImg.classList.remove('swap');
+      lbLoading.textContent='预览 · 点右下角看原图';
+      setTimeout(function(){if(open && seq[idx]===el)lbLoading.classList.remove('show')},1400);
+    }else{
+      lbLoading.textContent='加载中…';
+      lbImg.src=fullSrc(el);
+    }
+    var fullButton=document.getElementById('fullButton');
+    fullButton.hidden=!preview||preview===fullSrc(el);
+    fullButton.onclick=function(){
+      lbLoading.textContent='高清加载中…';lbLoading.classList.add('show');
+      lbError.classList.remove('show');lbImg.src=fullSrc(el);fullButton.hidden=true;
+    };
     lbImg.alt = el.alt || '';
-    lbImg.classList.add('swap');
+    if(!preview || preview===fullSrc(el))lbImg.classList.add('swap');
     lbError.classList.remove('show');
     lbLoading.classList.add('show');
     lbCounter.textContent = (idx + 1) + ' / ' + seq.length;
     lbPrev.classList.toggle('hide', idx === 0);
     lbNext.classList.toggle('hide', idx === seq.length - 1);
     resetZoom();
-    preload();
-  }
 
-  function preload() {
-    var nextEl = seq[idx + 1];
-    var prevEl = seq[idx - 1];
-    if (nextEl) { var n = new Image(); n.src = fullSrc(nextEl); }
-    if (prevEl) { var p = new Image(); p.src = fullSrc(prevEl); }
   }
 
   function step(dir) {
@@ -130,6 +140,14 @@
     if (!seq.length) return;
     idx = seq.indexOf(clickedEl);
     if (idx < 0) idx = 0;
+    returnTo=clickedEl;
+    if(container._allPhotos){
+      idx+=container._offset;
+      seq=container._allPhotos.map(function(p,i){
+        var el=document.createElement('img');
+        el.dataset.full=p.src;el.setAttribute('data-preview',p.thumb);el.alt='相册照片 '+(i+1);return el;
+      });
+    }
     open = true;
     document.body.style.paddingRight = (window.innerWidth - document.documentElement.clientWidth) + 'px';
     document.body.classList.add('lb-open');
@@ -142,11 +160,12 @@
 
   function closeLightbox() {
     open = false;
+    if(returnTo) returnTo.focus({preventScroll:true});
     document.body.classList.remove('lb-open');
     document.body.style.paddingRight = '';
     lb.classList.remove('open');
     lb.setAttribute('aria-hidden', 'true');
-    lbImg.src = '';
+    lbImg.removeAttribute('src');
     lbLoading.classList.remove('show');
     lbError.classList.remove('show');
     document.dispatchEvent(new CustomEvent('tiger-resume'));
@@ -168,11 +187,16 @@
     document.addEventListener('keydown', function (e) {
       if (!open) return;
       if (e.ctrlKey || e.altKey || e.shiftKey || e.metaKey) return;
+      if(e.key==='Tab'){
+        var stops=Array.from(lb.querySelectorAll('button,a')).filter(x=>x.offsetWidth&&getComputedStyle(x).visibility!=='hidden');
+        if(stops.length){e.preventDefault();stops[(stops.indexOf(document.activeElement)+(e.shiftKey?-1:1)+stops.length)%stops.length].focus()}return
+      }
       if (e.key === 'Escape') { e.preventDefault(); closeLightbox(); }
       else if (e.key === 'ArrowLeft') { e.preventDefault(); step(-1); }
       else if (e.key === 'ArrowRight') { e.preventDefault(); step(1); }
     });
 
+    document.getElementById('retryFull').onclick=showImage;
     lbClose.addEventListener('click', closeLightbox);
     lbPrev.addEventListener('click', function () { step(-1); });
     lbNext.addEventListener('click', function () { step(1); });
@@ -273,6 +297,14 @@
     ensureLightbox();
     if (!container) return;
 
+    container._allPhotos=opts.all;
+    container._offset=opts.offset||0;
+    container.querySelectorAll('.ph-item img').forEach(function(img){
+      img.tabIndex=0;img.setAttribute('role','button');
+      img.addEventListener('keydown',function(e){
+        if(e.key==='Enter'||e.key===' '){e.preventDefault();img.click()}
+      })
+    });
     // 点击缩略图打开灯箱（seq = 容器内照片顺序）
     container.addEventListener('click', function (e) {
       var t = e.target;
@@ -285,15 +317,25 @@
     container.addEventListener('error', function (e) {
       var t = e.target;
       if (t.tagName === 'IMG' && t.parentNode && t.parentNode.className === 'ph-item') {
-        t.parentNode.innerHTML = '<div class="ph">图片加载失败</div>';
+        if(t.hidden)return;
+        t.hidden=true;
+        var retry=document.createElement('button');
+        retry.className='ph retry-photo';retry.textContent='加载失败 · 重试';
+        retry.onclick=function(){retry.remove();t.hidden=false;t.src=t.src;};
+        t.parentNode.appendChild(retry);
         if (opts.masonry) layoutMasonry(container);
       }
     }, true);
 
+    container.querySelectorAll('.ph-item img').forEach(function(img){
+      if(img.complete && !img.naturalWidth && img.getAttribute('src'))img.dispatchEvent(new Event('error'));
+    });
     if (opts.masonry) {
+      var scheduled=false;
+      function refresh(){if(!scheduled){scheduled=true;requestAnimationFrame(function(){scheduled=false;layoutMasonry(container)})}}
       var imgs = container.querySelectorAll('.ph-item img');
       for (var i = 0; i < imgs.length; i++) {
-        imgs[i].addEventListener('load', function () { layoutMasonry(container); });
+        imgs[i].addEventListener('load', refresh);
       }
       layoutMasonry(container);
       window.addEventListener('resize', function () { layoutMasonry(container); });

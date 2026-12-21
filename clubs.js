@@ -22,7 +22,7 @@
       }).join('');
       return;
     }
-    document.title = club.name + ' · 活动记录 | Tiger Captain';
+    document.title = club.name + ' · 活动记录 | Captain Tiger';
     document.getElementById('clubTitle').textContent = club.name;
     document.getElementById('clubIntro').textContent = '一起走过的山野，一路同行的伙伴。';
     var back = document.getElementById('clubBack'); back.href = 'clubs.html'; back.textContent = '← 返回骆驼社 & 凌峰社';

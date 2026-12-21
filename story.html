@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>我和烛逢的故事 | Tiger Captain</title>
-<meta name="description" content="董怀昊（Tiger Captain）作为烛逢户外领队的每一次出发：活动、路线、天气、心得与影像记录。">
+<title>我和烛逢的故事 | Captain Tiger</title>
+<meta name="description" content="董怀昊（Captain Tiger）作为烛逢户外领队的每一次出发：活动、路线、天气、心得与影像记录。">
 <link rel="stylesheet" href="common.css">
 <link rel="stylesheet" href="tiger.css?v=20261028v7">
 <style>
@@ -175,10 +175,11 @@
     .event-info { padding: 16px 18px 18px; }
   }
 </style>
+<link rel="icon" type="image/svg+xml" href="/tiger-icon.svg">
 </head>
 <body>
 <header class="navbar" id="navbar">
-  <a class="nav-logo" href="index.html">Tiger Captain</a>
+  <a class="nav-logo" href="index.html">Captain Tiger</a>
   <nav class="nav-links" id="navLinks">
     <a class="nav-item" href="index.html">首页</a>
     <div class="nav-item nav-dropdown" id="aboutDropdown">
@@ -187,7 +188,7 @@
         <a href="about.html#who">何方神圣</a>
         <a href="about.html#leader">烛逢老虎领队</a>
         <a href="about.html#hobby">兴趣爱好</a>
-        <a href="about.html#research">科研</a>
+
         <a href="about.html#friends">有趣的人</a>
       </div>
     </div>
@@ -204,7 +205,7 @@
       <a href="about.html#who">何方神圣</a>
       <a href="about.html#leader">烛逢老虎领队</a>
       <a href="about.html#hobby">兴趣爱好</a>
-      <a href="about.html#research">科研</a>
+
       <a href="about.html#friends">有趣的人</a>
     </div>
     <a href="tools.html">工具箱</a>
@@ -219,7 +220,7 @@
     <p class="page-sub">老虎 · 每一次出发，都能遇到最好的伙伴与更好的自己</p>
   </header>
 
-  <div class="letter-box" id="letterBox">
+  <div class="letter-box" id="letterBox" hidden>
     <button class="letter-toggle" id="letterToggle" aria-expanded="false">
       给朋友们的一封信^_^ <span class="letter-caret">▾</span>
     </button>
@@ -294,8 +295,8 @@
       + '<h2 class="event-title">' + a.title + ledBadgeHTML(a) + '</h2>'
       + '<div class="event-meta">'
       + '<span class="tag">📅 ' + fmtDate(a.date) + (a.endDate ? ' — ' + fmtDate(a.endDate) : '') + '</span>'
-      + '<span class="tag">📍 ' + a.location + '</span>'
-      + (a.weather ? '<span class="tag">🌤 ' + a.weather + '</span>' : '')
+      + (a.location && !a.location.includes('待补充') ? '<span class="tag">📍 ' + a.location + '</span>' : '')
+      + (a.weather && !a.weather.includes("待补充") ? '<span class="tag">🌤 ' + a.weather + '</span>' : '')
       + '</div>'
       + '<p class="event-summary">' + a.summary + '</p>'
       + '</div></a>';
@@ -373,6 +374,7 @@
     .then(function (r) { return r.json(); })
     .then(function (d) {
       var ps = (d.paragraphs || []).filter(function (s) { return s.trim(); });
+      box.hidden = !ps.length;
       inner.innerHTML = '<div class="letter-card">'
         + (ps.length
             ? ps.map(function (s) { return '<p>' + s + '</p>'; }).join('')

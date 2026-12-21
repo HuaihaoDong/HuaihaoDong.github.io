@@ -58,3 +58,8 @@ body.lb-open { overflow: hidden; }
   .lb-next { right: 8px; }
   .lb-img { max-width: calc(100vw - 24px); }
 }
+
+#fullButton{position:absolute;bottom:24px;left:12px;color:#f5cd98;padding:7px 10px;background:#132037;border:0;border-radius:8px;cursor:pointer}
+#originalPhoto{position:absolute;bottom:24px;right:16px;color:#f5cd98;padding:6px 12px;background:#132037;border-radius:8px}
+.lb-error.show,.retry-photo,#retryFull{color:#fff;background:#1a2a40;border:1px solid #485f75;padding:12px;border-radius:9px;cursor:pointer}
+.ph-item img[hidden]{display:none!important}.pages{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0;scroll-margin-top:90px}.pages a,.album-top{display:inline-block;border-radius:8px;text-align:center;min-width:42px;padding:10px;background:#1a2a40;color:#f5cd98}.pages [aria-current]{background:#f5cd98;color:#142039}.ph-item img:focus-visible{outline:3px solid #f5cd98;outline-offset:-4px}

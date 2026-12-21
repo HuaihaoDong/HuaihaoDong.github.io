@@ -3,15 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>朋友们的生活与户外资料 | 虎家</title>
-<meta name="description" content="把亲身体验和实用信息放在一起。每份分享保留署名，方便后来的人参考，也方便一起补充。">
+<title>户外资料库 | 虎家</title>
+<meta name="description" content="山野徒步的行前准备、户外知识、装备选择和路线记录。">
 <link rel="stylesheet" href="common.css">
 <link rel="stylesheet" href="hujia.css?v=20261113">
+<link rel="stylesheet" href="field.css?v=1">
+<link rel="icon" type="image/svg+xml" href="/tiger-icon.svg">
 </head>
 <body data-hujia-page="library">
 <a class="h-skip" href="#main">跳到内容</a>
 <header class="navbar" id="navbar">
-  <a class="nav-logo" href="index.html">Tiger Captain</a>
+  <a class="nav-logo" href="index.html">Captain Tiger</a>
   <nav class="nav-links" id="navLinks">
     <a class="nav-item" href="index.html">首页</a>
     <div class="nav-item nav-dropdown" id="aboutDropdown">
@@ -21,7 +23,7 @@
         <a href="about.html#who">何方神圣</a>
         <a href="about.html#leader">烛逢老虎领队</a>
         <a href="about.html#hobby">兴趣爱好</a>
-        <a href="about.html#research">科研</a>
+
         <a href="about.html#friends">有趣的人</a>
       </div>
     </div>
@@ -48,7 +50,7 @@
       <a href="about.html#who">何方神圣</a>
       <a href="about.html#leader">烛逢老虎领队</a>
       <a href="about.html#hobby">兴趣爱好</a>
-      <a href="about.html#research">科研</a>
+
       <a href="about.html#friends">有趣的人</a>
     </div>
     <a href="tools.html">工具箱</a>
@@ -59,17 +61,17 @@
 <a class="h-back" href="about.html#leader">← 关于我 · 烛逢老虎领队</a>
 <nav class="h-nav" aria-label="虎家栏目">
 <a href="hujia.html">虎家首页</a>
-<a href="hujia-library.html?section=life">吃喝玩乐</a>
 <a href="hujia-library.html?section=outdoors">户外资料库</a>
+<a href="hujia-library.html?section=life">周末去哪儿</a>
 <a href="hujia-voices.html">想对老虎说</a>
 <a href="hujia-friends.html">虎家朋友们</a>
 </nav>
-<header class="h-heading">
+<header class="h-heading" id="lifeHeading" hidden>
 <p class="h-eyebrow">虎家 · 老虎朋友们的快乐老家</p>
-<h1>朋友们的生活与户外资料</h1>
+<h1>周末去哪儿</h1>
 <p>把亲身体验和实用信息放在一起。每份分享保留署名，方便后来的人参考，也方便一起补充。</p>
 </header>
-<label for="hujiaSearch">找地点、玩法或关键词</label>
+<div id="lifePanel" hidden><label for="hujiaSearch">找地点、玩法或关键词</label>
 <input id="hujiaSearch" type="search" placeholder="搜索资料">
 <div id="categoryFilters" class="h-filters">
 </div>
@@ -77,16 +79,106 @@
 </p>
 <div id="libraryResults" class="h-grid">
 </div>
-<aside>资料会陆续整理收录。地点、花费、体验时间、适用条件和分享者，将随具体内容一起展示。</aside>
+<aside>资料会陆续整理收录。地点、花费、体验时间、适用条件和分享者，将随具体内容一起展示。</aside></div>
+<div id="field">
+<header class="trailhead">
+<p class="h-eyebrow">虎家 · 山野手册</p>
+<h1>户外资料库</h1>
+<p>出发前一起做功课，路上也能随手查。第一次爬山的朋友，先看看怎么穿、带什么、什么时候该回头。</p>
+<svg viewBox="0 0 360 130" aria-hidden="true"><circle cx="248" cy="38" r="24" fill="#eac087"/><path fill="#334c55" d="M0 123 80 58 114 79 179 20 235 80 286 45 360 110V130H0Z"/><path fill="#a7c5bb" d="m139 56 40-36 35 38-28-17-8 9-7-12Z"/><path fill="#1c353e" d="M0 125 92 81 133 103 205 67 255 91 314 63 360 88V130H0Z"/><path d="M26 126 Q80 90 127 113 T224 98 T310 74" fill="none" stroke="#efc68e" stroke-dasharray="5 5" stroke-width="2"/><circle cx="310" cy="74" r="4" fill="#efc68e"/></svg>
+</header>
+<nav class="shelves" aria-label="户外资料分类"><a href="#knowledge">户外知识</a><a href="#gear">户外装备</a><a href="#routes">户外路线</a></nav>
+<section id="knowledge" class="shelf">
+<div class="urgent"><strong>路上遇到状况？</strong><a href="#cold">失温</a><a href="#heat">中暑</a><a href="#lost">走失求援</a></div>
+<p class="rescue">中国大陆 · 医疗急救 <a href="tel:120">120</a>　山地遇险 <a href="tel:119">119</a> / <a href="tel:110">110</a>。先确保现场安全，危急时立即呼救，按接线员指导行动。本文供学习，不能替代现场急救培训。</p>
+<div class="lookup"><input type="search" aria-label="搜索户外知识" placeholder="搜一搜，例如冲锋衣、热射病、打雷" id="fieldQuery"><span id="count" role="status"></span></div>
+<div class="chapters">
+<section><h2>01　出发准备</h2>
+<details id="plan"><summary>选路线，先想好什么时候回头</summary>
+<p>同样是十公里，沿河散步和一路爬升到山脊，走起来差很多。对照自己最近走过的路，同时看里程、累计爬升、路面和最难的一段。第一次跟队，提前说清自己的经验和顾虑。</p>
+<h3>出门前，和队友对齐三件事</h3><ol><li>查开放情况、山上天气和天黑时间。遇封闭或预警就换计划，不绕过封控。</li><li>把上下山口、补给点、撤退岔口标在离线地图上。把路线、同行人员、约定报平安的时间和逾时求助方式留给山下的朋友。</li><li>从天黑或末班车时间倒推，留足返程、休息和意外余量，按走得慢的伙伴定折返时间。到点就回头，哪怕离山顶只差一点。</li></ol>
+<a href="https://www.nps.gov/subjects/healthandsafety/trip-planning-guide.htm">参考 · 美国国家公园管理局行前规划 ↗</a></details>
+<details id="pack"><summary>一日徒步，出门前翻一次背包</summary>
+<p>试着想象一下，万一下山晚了两小时、手机没电、又开始下雨，你还能不能看清路、找到方向、保持干暖？</p>
+<ul><li>随手拿得到：水、行动粮、遮阳帽、防晒用品、雨具和保暖衣。</li><li>能找到路：离线地图、纸图和会用的指北针、充满电的手机、充电宝、头灯和备用电源。</li><li>能应付等待：个人药物、急救包、哨子、应急保温毯或避难袋、简易修补用品和备用食物。干衣用防水袋分装。</li><li>根据天气、强度、时长和可靠补水点备水，预留余量。别把山泉当作必有的饮水来源。</li></ul>
+<a href="#gear">看看装备怎么选 →</a>　<a href="https://www.nps.gov/subjects/healthandsafety/trip-planning-guide.htm">参考 · 行前装备清单 ↗</a></details>
+<details id="water"><summary>水和路餐，怎样带才方便补给？</summary>
+<p>把长路线分成几段，逐段确认哪里能可靠补水。出发时带够走到下一处的水，另留应急余量。水放到肩带或侧袋能拿到的位置，每次停下看看余量，别靠一口气灌大量水来补。</p><p>容易入口的面包、饭团、坚果或带咸味的小零食分装到几个小袋，长时间出汗时记得同时进食。留一份不用开火的备用餐，决定折返时别忘了算上回程需求。</p>
+<a href="https://www.nps.gov/havo/planyourvisit/hike-tips.htm">美国国家公园管理局 · 徒步补给 ↗</a></details>
+</section>
+<section><h2>02　穿衣与体温</h2>
+<details id="layers"><summary>三层穿衣法，为什么爬坡时要脱衣服？</summary>
+<p>上坡走得满背是汗，刚到垭口一停，风一吹就冷。最管用的一次调整，往往在你还没湿透的时候。</p>
+<h3>贴身层 · 把汗带走</h3><p>选速干合成纤维或美利奴羊毛。湿冷环境里尽量避开容易吸水、干得慢的纯棉。背包里单独封好一件干的贴身衣。</p>
+<h3>保暖层 · 留住热量</h3><p>抓绒方便边走边穿。停留时可以加蓬松的羽绒或合成棉服，羽绒尤其要防潮。保暖层被压得太紧，效果会打折。</p>
+<h3>外层 · 挡风雨</h3><p>根据风雨选择防风层或防水透气外壳。冲锋衣主要负责挡风雨，里面仍要按温度加保暖层。下雨时先挡雨，用通风口和放慢速度减少积汗。</p>
+<h3>跟着节奏调</h3><ol><li>起步先看体感，别冻得发抖。上坡刚开始热就开拉链，必要时减一层。</li><li>到风口前先穿好外层，休息立刻加保暖层，把帽子和手套拿出来。</li><li>衣服湿了，到避风避雨处换干；重新走热再减。三层是三种功能，炎热时不必穿足三件。</li></ol>
+<a href="#cold">如果队友已经冷得不对劲 →</a>　<a href="https://www.rei.com/learn/expert-advice/layering-basics.html">参考 · REI 分层穿衣指南 ↗</a></details>
+<details id="cold"><summary>失温｜一直发抖，后来不抖了就好了吗？</summary>
+<p class="alarm">人还很冷，却不再发抖，又变得迟钝、说话含糊或犯困，可能正在恶化。怀疑失温就打 <a href="tel:120">120</a>，山里被困同时联系 <a href="tel:119">119</a>，别等量到体温才行动。</p>
+<h3>留意同行的人</h3><p>下雨、出汗、风大、长时间停留，即使没下雪也可能失温。留意持续寒战、扣不上拉链、走路不稳、答非所问和呼吸变慢。发抖突然减弱并不一定是在好转。</p>
+<h3>一人呼救，一人照顾</h3><ol><li>避开风雨，隔开冷地面。动作轻柔，尽量保持平卧，别让意识异常或走不稳的人自己走下山。</li><li>在有遮蔽和干衣可替换时轻柔换下湿衣，包好躯干和头颈，露出口鼻。用睡垫垫身下、干衣或睡袋包身，外面再挡风防水。</li><li>持续陪着，观察反应和呼吸。只有完全清醒、能安全吞咽时才可少量喝温甜饮。不要灌水、喝酒、揉搓四肢、泡热水澡或直接贴高温热源。</li><li>无反应且没有正常呼吸或只会喘息，立刻按急救调度指导开始心肺复苏，取用可获得的 AED。</li></ol>
+<a href="https://www.redcross.org/take-a-class/resources/learn-first-aid/hypothermia">美国红十字会 · 失温 ↗</a>　<a href="https://www.nhs.uk/conditions/hypothermia/">英国 NHS · 复温禁忌 ↗</a>　<a href="#lost">怎么报位置 →</a></details>
+<details id="heat"><summary>中暑｜热衰竭和热射病怎么分？</summary>
+<p class="alarm">热天运动后出现意识混乱、说话含糊、抽搐或昏倒，按疑似热射病处理。马上打 <a href="tel:120">120</a>，同时快速降温，别等测温。还在出汗也可能是热射病。</p>
+<h3>疑似热射病，边求救边降温</h3><ol><li>停止活动，转移到阴凉安全处，卸包、去掉多余衣物。安排人看护口鼻和呼吸。</li><li>有合适浴槽、足够人手且能持续保护气道时，可用冷水浸泡身体，头面始终露出水面。不要把人放进河里。没有条件就持续用大量凉水淋湿皮肤并扇风，冷湿毛巾轮换，颈侧、腋下和腹股沟辅助冷敷。</li><li>不要喂水、喂药或让人独自离开。若无反应且没有正常呼吸或只会喘息，立刻按调度指导心肺复苏，尽快用 AED。</li></ol>
+<h3>人清醒，但头晕、恶心、大汗、乏力</h3><p>可能是热衰竭。停下来到阴凉处休息，松衣、湿敷、扇风。完全清醒、能吞咽且没有呕吐时可小口喝凉水。尽快寻求医疗评估；呕吐、加重或休息降温后仍不缓解，立即求助。出现意识异常就按上面的紧急步骤处理。</p>
+<h3>出门前能做的</h3><p>避开最热时段，提前找好遮阴和补水点。刚开始热天徒步时减小强度，定时相互看看状态。别让不舒服的队友一个人坐在路边等。</p>
+<a href="https://www.cdc.gov/niosh/heat-stress/about/illnesses.html">美国 CDC · 热相关疾病 ↗</a>　<a href="https://www.redcross.org/get-help/how-to-prepare-for-emergencies/types-of-emergencies/extreme-heat-safety.html">美国红十字会 · 高温急救 ↗</a></details>
+</section>
+<section><h2>03　天气与地形</h2>
+<details id="storm"><summary>听到雷声，山脊上往哪撤？</summary>
+<p>出发前看雷暴预警，安排在雷暴到来前离开暴露路段。听到雷声就有风险，别等下雨才行动。</p><ol><li>尽快撤离山顶、山脊和水边，进入坚固封闭建筑或关窗的硬顶汽车。</li><li>户外没有绝对安全点。来不及进建筑时，远离孤树、崖壁、岩檐和金属围栏，避开会汇水的沟底。帐篷、凉亭不能防雷，不要平躺在地上。</li><li>在安全处等到最后一次雷声过去至少 30 分钟，再评估能否继续。</li></ol>
+<a href="https://www.weather.gov/safety/lightning-tips">美国国家气象局 · 防雷 ↗</a></details>
+<details id="flood"><summary>溯溪遇涨水，为什么头顶晴天也要撤？</summary>
+<p>上游下雨，洪水可以先于本地的雨到达。查整个流域的天气，进沟前先找能撤到高处的出口。有山洪风险或没有退路时，放弃进沟。</p><p>水突然变浑、变急、上涨，漂来树枝或传来轰鸣，马上提醒队友，向附近安全高地撤离，不沿沟等、不回头捡包、不强行涉水。到安全处清点人员，受困立即报警。</p>
+<a href="https://www.nps.gov/zion/planyourvisit/flash-flood.htm">美国国家公园管理局 · 山洪信号 ↗</a></details>
+</section>
+<section><h2>04　走失与求援</h2>
+<details id="lost"><summary>和队伍走散了，怎样把位置说清楚？</summary>
+<p class="alarm">遇险立即报警。中国大陆山地救援 <a href="tel:119">119</a> 或 <a href="tel:110">110</a>，有人受伤同时拨 <a href="tel:120">120</a>。不要为了找信号冒险攀爬。</p>
+<p>停下来，先看周围有没有落石、涨水、雷击等危险。若位置安全，留在原地，联系领队，别抄近路下沟。不得不移动时把新位置告诉救援人员。</p>
+<h3>照着这段报位置</h3><blockquote>我在____省____市____山，从____入口出发，最后经过____路标。现在地图显示____，使用的地图是____。我们共____人，____人受伤，意识和呼吸情况____。周围能看到____。我的电话____，剩余电量____。</blockquote>
+<p>能发送时附上定位、地图截图和现场照片。注意保暖，节省电量并保持电话可接通。队友不要分散盲找，指定一人与救援人员保持联系。</p>
+<a href="https://www.dpxq.gov.cn/xxgk/wgk/glgk/jgxxgk/aqsc/content/post_13018013.html">深圳大鹏新区 · 登山遇险求助 ↗</a></details>
+<details id="first"><summary>有人突然倒下，第一分钟怎么分工？</summary>
+<p>确认自己和周围人安全，呼叫对方、轻拍肩膀，迅速看有无正常呼吸和危及生命的大出血。指定一位队友打 120 开免提，另一位找 AED 并安排接应。</p><p>无反应且没有正常呼吸，或仅有濒死喘息，立即按急救调度指导做心肺复苏，AED 到后按语音提示操作。有正常呼吸但意识异常也要紧急呼救，持续观察呼吸，别喂水。怀疑坠落或脊柱损伤时，除脱离危险、保持气道或复苏所需，避免随意搬动。</p>
+<a href="https://www.redcross.org/take-a-class/first-aid/performing-first-aid/first-aid-steps">美国红十字会 · 急救步骤 ↗</a></details>
+<details id="ankle"><summary>崴脚了，能不能接着往下走？</summary>
+<p>先停下来，在安全处保护伤脚，避免继续负重。支撑并抬高伤处，有冰袋可隔布冷敷，每次不超过 20 分钟。不要揉搓、强行掰正或反复试走。</p><p>听到断裂声、外形异常、麻木、脚部变色或发凉，按严重损伤立即求救。不能负重、明显肿痛或疼痛加重也需要尽快就医。无法安全撤离就联系救援，等待时注意保暖。</p>
+<a href="https://www.nhs.uk/conditions/sprains-and-strains/">英国 NHS · 扭伤和拉伤 ↗</a></details>
+<details id="wound"><summary>擦伤和出血，第一步有什么不同？</summary>
+<p>出血量大、喷射或难以控制，立即呼叫 120。尽量戴手套，没异物嵌入时用干净敷料持续直接按压；有异物嵌入时不要拔，压在异物两侧。血渗透时在上面加敷料继续压。</p><p>小擦伤止血后用干净饮用水冲洗，盖上无菌敷料。伤口深、污染难清、感觉异常或之后红肿加重，及时就医，并请医生评估破伤风预防。</p>
+<a href="https://www.nhs.uk/conditions/cuts-and-grazes/">英国 NHS · 割伤和擦伤 ↗</a></details>
+</section>
+<section><h2>05　同行与山野礼仪</h2>
+<details id="team"><summary>队伍拉开了，岔路口怎么等人？</summary><p>出发前认一下领队、收队和身边的伙伴，约好联络方式。岔路口在不挡路的安全位置等后队确认方向。想拍照、调整装备或身体不舒服，先告诉队友和领队。下撤改变路线时一定要让同行人知道。</p><p>队伍重新集合后，按人名确认到齐。最后一位到达的朋友也要有时间喝水和休息。</p></details>
+<details id="trace"><summary>离开休息点前，回头看一眼</summary><p>沿既有步道走，别为拍照踩出新路。果皮、纸巾和包装都装进垃圾袋，休息后看看石缝和背包下面。和动物保持距离，不投喂、不追拍。遵守当地防火与开放规定，给其他队伍留出通行空间。</p>
+<a href="https://lnt.org/why/7-principles/">Leave No Trace · 无痕户外 ↗</a></details>
+</section></div></section>
+<section class="shelf" id="gear"><h2>户外装备</h2><p>先看这趟要用它做什么，再考虑一年能用几次。下面每组按第一次用、经常用、特殊环境来选。合脚、合身和可靠性优先。</p>
+<details><summary>鞋袜与行走｜从公园台阶到碎石坡</summary><p>短途平缓路先试穿已有的合脚运动鞋，确认鞋底有抓地力、下坡不顶脚。常走泥地碎石再比较鞋底纹路、前掌空间和湿地表现。冰雪路线要另外评估防滑器材与技能，新装备先在安全场地练习。</p></details>
+<details><summary>穿着与防护｜钱先花在哪一层？</summary><p>先补齐干爽贴身衣、保暖衣和能挡雨的外层。经常走长线再比较透气、耐磨和维修成本。冬季长时间停留要额外留保暖余量，不能只看一件外壳的价格。</p><a href="#layers">回看三层穿衣法 →</a></details>
+<details><summary>背负与收纳｜装满以后再试背</summary><p>先把当天要带的东西摆齐，再选能装下的包。把水和衣物装进去走楼梯，检查肩带是否磨脖子、背包是否晃动。多日重装先租借试背，按背长、腰带和实际负重选，别只比容量。</p></details>
+<details><summary>照明与导航｜给手机留条后路</summary><p>先有独立头灯、备用电源和会用的地图。常走夜路再比较低亮续航、雨中操作和电池通用性。偏远地区单独规划通信备份，提前测试，别把设备当作冒险的理由。</p></details>
+<details><summary>露营与睡眠｜先租一晚再考虑升级</summary><p>第一次在管理完善的营地体验，按预报低温选睡袋和隔冷睡垫，并练习搭帐。常露营再比较睡垫隔热、睡袋舒适温标与收纳体积。高寒强风环境需要专门训练和整套搭配。</p></details></section>
+<section class="shelf" id="routes"><h2>户外路线</h2><p>从走过的地方找灵感。下面是往期活动记录，不能直接当作导航轨迹。再次出发前核实开放情况、天气、交通和撤退点。</p>
+<a class="route" href="detail.html?id=20260912-shuiquan&amp;back=hujia-library.html%3Fsection%3Doutdoors%23routes">水泉沟 · 山野与溪谷 <span>看记录 ↗</span></a>
+<a class="route" href="detail.html?id=20261010-matianling&amp;back=hujia-library.html%3Fsection%3Doutdoors%23routes">麻田岭 · 秋日山脊 <span>看记录 ↗</span></a>
+<a class="route" href="detail.html?id=20260830-jinhaihu&amp;back=hujia-library.html%3Fsection%3Doutdoors%23routes">金海湖 · 徒步清山 <span>看记录 ↗</span></a>
+<a class="route" href="trek.html">川西格聂 · 重装徒步 <span>看记录 ↗</span></a></section>
+</div>
+
 <noscript>
-<p>请启用 JavaScript 查看资料和朋友名单。</p>
+<p>下方各篇可直接展开阅读。</p>
 </noscript>
 <footer>一起分享，慢慢积累。<a href="group.html#friends-home">了解快乐老家 ↗</a>
 </footer>
 </main>
 <script src="nav.js">
 </script>
-<script src="hujia.js?v=20261113">
+<script src="hujia.js?v=field1">
 </script>
+<script src="field.js?v=1"></script>
 </body>
 </html>
