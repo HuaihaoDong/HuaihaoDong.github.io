@@ -5,3 +5,34 @@
 .lookup input{flex:1;min-width:0;border:1px solid #425470;border-radius:12px;background:#111c30;color:white;padding:14px;font:inherit}.lookup span{font-size:14px;color:#b8cbd2}
 #field h2{font-size:21px;color:#f1cc92;margin:24px 0 12px}.shelf details,.route{background:#152036;border:1px solid #2b3d56;border-radius:13px;margin:10px 0;padding:0 21px;scroll-margin-top:84px}.shelf summary,.route{padding-block:18px;cursor:pointer;font-weight:600;line-height:1.6}.shelf summary::marker{color:#94c6bb}.shelf details[open]{padding-bottom:20px;background:#16253a}.shelf details[open] summary{border-bottom:1px solid #405369;margin-bottom:16px;color:#fff0cd}.shelf p,.shelf li,.shelf blockquote{line-height:1.9;margin-bottom:12px;color:#d0dde7}.shelf h3{margin:20px 0 8px;font-size:17px;color:#9fd7cb}.shelf ol,.shelf ul{padding-left:1.5em;list-style:revert}.shelf .alarm,.shelf blockquote{padding:14px 16px;border-left:3px solid #ffb885;background:#342d30;color:#ffe2c8}.route{justify-content:space-between}.route span{color:#edc790;font-size:14px}.share-note{display:block;margin-top:14px;width:fit-content;font-size:14px}
 @media(max-width:650px){.trailhead{padding:22px 0 12px}.trailhead svg{width:40%;top:30px}.trailhead p:last-of-type{max-width:none;font-size:14px;margin-top:19px}.urgent{gap:8px;padding:10px 12px}.urgent strong{width:100%}.urgent a{padding:9px 11px}.shelves{gap:0;justify-content:space-between;font-size:15px}.shelf details,.route{padding-inline:14px}.lookup{flex-wrap:wrap;gap:6px}.lookup input{flex-basis:100%}.shelf summary{font-size:16px}.shelf li,.shelf p{font-size:15px}.shelf{padding-top:15px}}
+#field .urgent{gap:6px 9px;padding:10px 14px}
+#field .urgent a{font-size:15px;padding:8px 10px}
+#field .urgent strong{margin-right:6px}
+#knowledge{margin-top:0}
+#field .lookup{margin-bottom:15px}
+#contents{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:#304156;border:1px solid #304156;border-radius:12px;overflow:hidden;scroll-margin-top:86px}
+#contents a{padding:14px 12px;display:flex;align-items:center;background:#121f32;color:#dfebee;line-height:1.5}
+#contents a:hover,#contents a:focus-visible{background:#24424b}
+#field em{font:normal 14px/1.4 monospace;color:#8ed5c5;margin-right:10px;letter-spacing:0}
+#field .chapters section{margin:0;padding-top:8px;scroll-margin-top:60px}
+#field .chapters details{margin:6px 0;background:#142035}
+#field .chapters details[open]{background:#101d30}
+#field .chapters summary{padding-block:14px;line-height:1.7}
+#field .reading{max-width:740px;margin:auto;padding-top:4px;overflow-wrap:anywhere}
+#field .reading p{font-size:16px;line-height:1.95;margin:0 0 16px;color:#dbe4f0}
+#field .reading h3{font-size:17px;line-height:1.6;margin:22px 0 6px}
+#field .reading figure{background:#0b1727;border:1px solid #30465d;border-radius:14px;padding:14px;margin:22px 0}
+#field .reading svg{width:100%;max-width:480px;display:block;margin:auto;font-family:system-ui,sans-serif}
+#field figcaption{font-size:14px;line-height:1.7;color:#bdcada;border-top:1px solid #30465d;padding-top:12px;margin-top:12px}
+#field table{width:100%;table-layout:fixed;border-collapse:collapse;font-size:15px;margin:20px 0;color:#d4dfec;line-height:1.7}
+#field th,#field td{padding:11px;text-align:left;vertical-align:top;border:1px solid #374b63}
+#field th{color:#a7d7ca;font-weight:500}#field th:first-child{width:28%}
+#field thead th{color:#edc893;background:#1a2c43}
+#field .citations{margin-top:24px;border-top:1px solid #30465d;padding-top:12px;font-size:14px;display:grid;gap:9px}
+#field .citations a{color:#adc9e5;text-decoration:none}
+#field .footnote{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;margin-top:18px;font-size:14px}
+#field .footnote button{border:none;background:none;color:#ffcf91;cursor:pointer;font:inherit;padding:0}
+#field .lookup input::placeholder{color:#a8b8c8}
+#field :focus-visible{outline:2px solid #f2c78c;outline-offset:2px}
+@media(max-width:820px){#contents{grid-template-columns:1fr 1fr}#contents a{font-size:14px;padding:12px 8px}#field em{margin-right:6px;font-size:12px}#field .shelf{margin-top:0}#field .reading figure{margin:14px -8px;padding:7px}#field td,#field th{padding:6px}#field table{font-size:14px}#field .urgent strong{width:auto}#field .urgent a{padding:8px 9px}#field .lookup input{font-size:16px}#field .trailhead p:last-of-type{margin-top:28px}}
+@media(max-width:360px){#contents{grid-template-columns:1fr}#field .reading p{font-size:15px}#field .chapters details{padding-inline:11px}}

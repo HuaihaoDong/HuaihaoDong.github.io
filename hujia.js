@@ -27,7 +27,7 @@
     document.getElementById('lifeHeading').hidden = !life;
     document.getElementById('lifePanel').hidden = !life;
     document.getElementById('field').hidden = life;
-    document.querySelector('h1').textContent = section === 'outdoors' ? '户外资料库' : '周末去哪儿'; document.title = (section === 'outdoors' ? '户外资料库' : '周末去哪儿') + ' | 虎家'; }
+    document.querySelector('h1').textContent = section === 'outdoors' ? '户外资料库' : '城市漫游'; document.title = (section === 'outdoors' ? '户外资料库' : '城市漫游') + ' | 虎家'; }
   document.querySelectorAll('.h-nav a').forEach(function (link) {
     var destination = new URL(link.href);
     if (destination.pathname === window.location.pathname &&
@@ -211,7 +211,7 @@
     var available = data.entries.filter(function (entry) { return entry.section === section; });
     var results = available.filter(entryMatches);
     if (!available.length && !query && category === 'all') {
-      target.appendChild(empty('周末想去哪里逛逛？', section === 'outdoors'
+      target.appendChild(empty('城市生活与周末活动', section === 'outdoors'
         ? '路线、装备、知识与运动体验，会随着大家的分享慢慢补充。'
         : '有喜欢的小店、散步路线或雨天能去的室内场馆，可以把地点、人均花费和体验发给老虎，记得说说是否愿意署名公开。'));
       setStatus('resultStatus', '');
@@ -263,7 +263,7 @@
       return haystack.indexOf(query.toLocaleLowerCase()) !== -1;
     });
     if (!data.messages.length && !query && category === 'all') {
-      target.appendChild(empty('想说的话，慢慢聊', '想法可以直接告诉老虎。想只聊聊、不公开，也完全可以。'));
+      target.appendChild(empty('留言与反馈', '想法可以直接告诉老虎。想只聊聊、不公开，也完全可以。'));
       setStatus('messageStatus', '留言正在整理，之后会陆续补充。');
     } else if (!results.length) {
       target.appendChild(empty('暂时没有找到相关留言', '可以换个关键词，或选择“全部”再看看。'));
@@ -315,7 +315,7 @@
     if (entries) {
       entries.replaceChildren();
       if (!data.entries.length) {
-        entries.appendChild(empty('第一份分享，正在路上', '从一家喜欢的小店，到一段走过的路线，一起把虎家慢慢填满。'));
+        entries.appendChild(empty('资料收录', '从一家喜欢的小店，到一段走过的路线，一起把虎家慢慢填满。'));
       } else {
         data.entries.slice().sort(function (a, b) {
           return string(b.updatedAt).localeCompare(string(a.updatedAt));
@@ -342,7 +342,7 @@
         return string(b.reply.date).localeCompare(string(a.reply.date));
       });
       if (!replies.length) {
-        messages.appendChild(empty('你的想法，放在心上', '整理好的留言和回复，会在这里和大家见面。'));
+        messages.appendChild(empty('留言记录', '整理好的留言和回复，会在这里和大家见面。'));
       } else {
         replies.slice(0, 2).forEach(function (message) {
           var card = messageCard(message);
