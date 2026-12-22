@@ -31,9 +31,101 @@
     document.getElementById('contents').hidden=!count
     document.getElementById('count').textContent=count ? count+' 篇' : '未找到相关内容'
   }
+  const gear=root.querySelector('#gear')
+  const get=id=>document.getElementById('g-'+id)
+  const topics=all('.g-topic'), models=all('.g-model')
+  const selected=()=>models.filter(m=>m.querySelector('input').checked)
+  const names={base:'排汗 速干 T恤',fleece:'保暖 抓绒 羽绒服',shell:'冲锋衣 雨衣 硬壳',boots:'登山鞋 徒步鞋',pole:'登山杖 手杖',carry:'背包 登山包 双肩包',drink:'水壶 水瓶 净水器 滤水器',cook:'锅 炉具 炉头',light:'头灯 照明',bag:'睡袋',pad:'睡垫 防潮垫',ice:'冰爪 防滑链',nav:'指南针 GPS',helmet:'头盔',aid:'急救包 保温毯'}
+  const normalize=s=>s.toLowerCase().replace(/[\s·-]+/g,'')
+  for(const t of topics){
+    const id=t.id.slice(5)
+    for(const m of t.querySelectorAll('.g-model')){
+      const brand=m.dataset.currency==='CNY'?'迪卡侬 decathlon':'REI'
+      m._match=normalize([brand,names[id]||'',t.closest('section').querySelector('h2').textContent,t.querySelector('summary').textContent,m.querySelector('h4').textContent,m.querySelector('.g-spec').textContent].join(' '))
+    }
+  }
+  function filterGear(){
+    const words=get('search').value.trim().split(/\s+/).map(normalize)
+    const tier=get('tier').value,curr=get('currency').value
+    const active=!!(tier||curr||words[0])
+    let count=0,total=0
+    for(const m of models){
+      m.hidden=!!((tier&&tier!==m.dataset.tier)||(curr&&curr!==m.dataset.currency)||!words.every(w=>m._match.includes(w)))
+      if(!m.hidden)count++
+    }
+    for(const col of all('.g-col'))col.hidden=!col.querySelector('.g-model:not([hidden])')
+    for(const t of topics){
+      t.hidden=!t.querySelector('.g-model:not([hidden])')
+      if(!t.hidden)total++
+      if(active)t.open=!t.hidden
+    }
+    for(const u of all('.g-unit'))u.hidden=!u.querySelector('.g-topic:not([hidden])')
+    get('result').textContent=count?total+' 类 · '+count+' 款':'未找到匹配的装备'
+  }
+  function resetGear(){
+    get('search').value=get('tier').value=get('currency').value=''
+    topics.forEach(t=>t.open=false)
+    filterGear()
+  }
+  function goGear(target){
+    if(!target||!gear.contains(target))return
+    if(target.matches('.g-topic,.g-unit')||target===gear){
+      resetGear()
+      if(target.matches('.g-topic'))target.open=true
+    }
+  }
+  for(const k of ['search','tier','currency'])get(k).addEventListener('input',filterGear)
+  get('reset').onclick=resetGear
+  const savedKey='hujia-gear-choice-1'
+  let stored=[]
+  try{const r=JSON.parse(localStorage.getItem(savedKey));if(Array.isArray(r))stored=r}catch{}
+  let summary=''
+  function updateBudget(){
+    const chosen=selected(),sums={CNY:0,USD:0},lines=[]
+    const list=get('lines');list.replaceChildren()
+    for(const m of chosen){
+      const name=m.querySelector('h4').textContent,spec=m.querySelector('.g-spec').textContent
+      const price=m.querySelector('.g-price').textContent
+      sums[m.dataset.currency]+=Number(m.dataset.price)
+      const entry=document.createElement('div'),link=document.createElement('a'),cost=document.createElement('strong'),del=document.createElement('button')
+      link.textContent=name+' · '+spec;link.href='#'+m.closest('.g-topic').id
+      cost.textContent=price;del.type='button';del.textContent='移除'
+      del.setAttribute('aria-label','移除 '+name)
+      del.onclick=()=>{m.querySelector('input').checked=false;updateBudget()}
+      entry.append(link,cost,del);list.append(entry)
+      lines.push(link.textContent+' '+price)
+    }
+    let money=Object.keys(sums).filter(c=>sums[c]).map(c=>(c==='CNY'?'¥':'US$')+(sums[c]/100).toFixed(2)).join(' / ')
+    get('total').textContent=chosen.length?'清单 '+chosen.length+' 款 · '+money:'选购清单 ↓'
+    get('sum').textContent=chosen.length?'合计　'+money:'尚未选择装备'
+    get('copy').disabled=get('clear').disabled=!chosen.length
+    summary=['虎家 · 户外装备清单',...lines,'合计 '+money,'参考价 2026-12-22，未计运费及税费'].join('\n')
+    try{localStorage.setItem(savedKey,JSON.stringify(chosen.map(m=>m.dataset.sku)))}catch{}
+  }
+  for(const m of models){
+    const box=m.querySelector('input')
+    box.checked=stored.includes(m.dataset.sku)
+    box.onchange=updateBudget
+  }
+  get('copy').onclick=async()=>{
+    try{await navigator.clipboard.writeText(summary);get('copy').textContent='已复制';setTimeout(()=>get('copy').textContent='复制清单',1500)}
+    catch{window.prompt('复制清单',summary)}
+  }
+  get('clear').onclick=()=>{if(confirm('清空当前选购清单？')){selected().forEach(m=>m.querySelector('input').checked=false);updateBudget()}}
+  filterGear();updateBudget()
+  for(const btn of all('.g-namecopy')){
+    const value=btn.closest('.g-model').querySelector('h4').textContent
+    btn.setAttribute('aria-label','复制型号 '+value)
+    btn.onclick=async()=>{
+      try{await navigator.clipboard.writeText(value);btn.textContent='已复制';setTimeout(()=>btn.textContent='复制型号',1500)}
+      catch{window.prompt('复制型号',value)}
+    }
+  }
+
   function show(){
     const id=location.hash.slice(1)||({gear:'gear',route:'routes'}[params.get('category')])||'knowledge'
     const target=document.getElementById(id)
+    goGear(target)
     const tab=target?.closest('.shelf')?.id||'knowledge'
     all('.shelf').forEach(el=>el.hidden=el.id!==tab)
     for(const a of all('.shelves a')){
@@ -45,7 +137,7 @@
       if(target.matches('details'))target.open=true
     }
     search()
-    const title=target?.querySelector(':scope > summary,:scope > h2')?.textContent.replace(/^\d+/,'')
+    const title=target?.matches('.g-topic')?target.querySelector('summary span').firstChild.textContent:target?.querySelector(':scope > summary,:scope > h2')?.textContent.replace(/^\d+/,'')
     document.title=(title?title+' · ':'')+'户外资料库 | 虎家'
     if(location.hash && target && root.contains(target)){
       requestAnimationFrame(()=>target.scrollIntoView({block:'start',behavior:'instant'}))
