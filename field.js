@@ -40,7 +40,7 @@
   for(const t of topics){
     const id=t.id.slice(5)
     for(const m of t.querySelectorAll('.g-model')){
-      const brand=m.dataset.currency==='CNY'?'迪卡侬 decathlon':'REI'
+      const brand=m.dataset.sku.startsWith('cn')?'中关村在线':m.dataset.currency==='CNY'?'迪卡侬 decathlon':'REI'
       m._match=normalize([brand,names[id]||'',t.closest('section').querySelector('h2').textContent,t.querySelector('summary').textContent,m.querySelector('h4').textContent,m.querySelector('.g-spec').textContent].join(' '))
     }
   }
@@ -50,7 +50,7 @@
     const active=!!(tier||curr||words[0])
     let count=0,total=0
     for(const m of models){
-      m.hidden=!!((tier&&tier!==m.dataset.tier)||(curr&&curr!==m.dataset.currency)||!words.every(w=>m._match.includes(w)))
+      m.hidden=!!((tier&&tier!==m.dataset.tier)||(curr==='CN'?!m.dataset.sku.startsWith('cn'):curr==='DEC'?m.dataset.currency!=='CNY'||m.dataset.sku.startsWith('cn'):curr&&curr!==m.dataset.currency)||!words.every(w=>m._match.includes(w)))
       if(!m.hidden)count++
     }
     for(const col of all('.g-col'))col.hidden=!col.querySelector('.g-model:not([hidden])')
@@ -69,6 +69,7 @@
   }
   function goGear(target){
     if(!target||!gear.contains(target))return
+    if(target.matches('.trip'))target.open=true
     if(target.matches('.g-topic,.g-unit')||target===gear){
       resetGear()
       if(target.matches('.g-topic'))target.open=true
@@ -79,27 +80,67 @@
   const savedKey='hujia-gear-choice-1'
   let stored=[]
   try{const r=JSON.parse(localStorage.getItem(savedKey));if(Array.isArray(r))stored=r}catch{}
+  function saveLocal(key,v){try{localStorage.setItem(key,JSON.stringify(v))}catch{}}
+  function readLocal(key){try{return JSON.parse(localStorage.getItem(key))||{}}catch{return {}}}
+  let prices=readLocal('pack-prices')
+  for(const a of all('.pack-photo')){
+    const img=a.firstElementChild
+    img.onerror=()=>{a.textContent='查看原商品图 ↗';a.classList.add('missing')}
+    if(img.complete&&!img.naturalWidth)img.onerror()
+  }
+  for(const t of all('.trip')){
+    const boxes=[...t.querySelectorAll('input')],key='hujia-'+t.id,old=readLocal(key)
+    const [copy,clear]=t.querySelectorAll('button')
+    function sync(){
+      const state=boxes.map(b=>b.checked)
+      saveLocal(key,state)
+      t.querySelector('.g-end span').textContent='已核对 '+state.filter(Boolean).length+' 项'
+    }
+    boxes.forEach((b,i)=>{b.checked=old[i]===true;b.onchange=sync})
+    sync()
+    copy.onclick=async()=>{
+      const data=[t.querySelector('summary').textContent,t.querySelector('p').textContent]
+      for(const item of t.querySelectorAll('h3,label'))data.push(item.matches('h3')?'\n【'+item.textContent+'】':(item.firstChild.checked?'☑ ':'□ ')+item.textContent)
+      const str=data.join('\n')
+      try{await navigator.clipboard.writeText(str);copy.textContent='已复制';setTimeout(()=>copy.textContent='复制核对单',1500)}catch{prompt('复制核对单',str)}
+    }
+    clear.onclick=()=>{if(confirm('清除这一行程的勾选记录？')){boxes.forEach(b=>b.checked=false);sync()}}
+  }
+
   let summary=''
   function updateBudget(){
     const chosen=selected(),sums={CNY:0,USD:0},lines=[]
     const list=get('lines');list.replaceChildren()
     for(const m of chosen){
       const name=m.querySelector('h4').textContent,spec=m.querySelector('.g-spec').textContent
-      const price=m.querySelector('.g-price').textContent
-      sums[m.dataset.currency]+=Number(m.dataset.price)
+      const sku=m.dataset.sku, cur=m.dataset.currency, value=prices[sku]??Number(m.dataset.price)
+      const price=(cur==='CNY'?'¥':'US$')+(value/100).toFixed(2)
+      sums[cur]+=value
       const entry=document.createElement('div'),link=document.createElement('a'),cost=document.createElement('strong'),del=document.createElement('button')
       link.textContent=name+' · '+spec;link.href='#'+m.closest('.g-topic').id
       cost.textContent=price;del.type='button';del.textContent='移除'
       del.setAttribute('aria-label','移除 '+name)
       del.onclick=()=>{m.querySelector('input').checked=false;updateBudget()}
-      entry.append(link,cost,del);list.append(entry)
+      entry.append(link,cost,del)
+      const field=document.createElement('label'), num=document.createElement('input')
+      field.className='pack-price'
+      field.textContent='自填总价 · '+cur
+      num.inputMode='decimal';num.type='number';num.step='0.01';num.min=0;num.max=999999
+      num.placeholder=(Number(m.dataset.price)/100).toFixed(2)
+      if(prices[sku]!=null)num.value=prices[sku]/100
+      num.onchange=()=>{
+        if(!num.checkValidity()){num.reportValidity();num.value=prices[sku]==null?'':prices[sku]/100;return}
+        if(num.value==='')delete prices[sku];else prices[sku]=Math.round(Number(num.value)*100)
+        saveLocal('pack-prices',prices);updateBudget()
+      }
+      field.append(num);entry.append(field);list.append(entry)
       lines.push(link.textContent+' '+price)
     }
-    let money=Object.keys(sums).filter(c=>sums[c]).map(c=>(c==='CNY'?'¥':'US$')+(sums[c]/100).toFixed(2)).join(' / ')
+    let money=Object.keys(sums).filter(c=>chosen.some(m=>m.dataset.currency===c)).map(c=>(c==='CNY'?'¥':'US$')+(sums[c]/100).toFixed(2)).join(' / ')
     get('total').textContent=chosen.length?'清单 '+chosen.length+' 款 · '+money:'选购清单 ↓'
     get('sum').textContent=chosen.length?'合计　'+money:'尚未选择装备'
     get('copy').disabled=get('clear').disabled=!chosen.length
-    summary=['虎家 · 户外装备清单',...lines,'合计 '+money,'参考价 2026-12-22，未计运费及税费'].join('\n')
+    summary=['虎家 · 户外装备清单',...lines,'合计 '+money,'历史报价或自填总价，按币种分计'].join('\n')
     try{localStorage.setItem(savedKey,JSON.stringify(chosen.map(m=>m.dataset.sku)))}catch{}
   }
   for(const m of models){
@@ -111,7 +152,7 @@
     try{await navigator.clipboard.writeText(summary);get('copy').textContent='已复制';setTimeout(()=>get('copy').textContent='复制清单',1500)}
     catch{window.prompt('复制清单',summary)}
   }
-  get('clear').onclick=()=>{if(confirm('清空当前选购清单？')){selected().forEach(m=>m.querySelector('input').checked=false);updateBudget()}}
+  get('clear').onclick=()=>{if(confirm('清空当前选购清单？')){prices={};saveLocal('pack-prices',prices);selected().forEach(m=>m.querySelector('input').checked=false);updateBudget()}}
   filterGear();updateBudget()
   for(const btn of all('.g-namecopy')){
     const value=btn.closest('.g-model').querySelector('h4').textContent
