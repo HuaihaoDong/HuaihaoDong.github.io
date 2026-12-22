@@ -1,0 +1,236 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>户外无线电通信与对讲机使用 · Captain Tiger</title>
+<style>
+*{box-sizing:border-box}html{scroll-padding-top:16px;color-scheme:dark}body{margin:0;background:#0a1421;color:#dfebf6;font:16px/1.8 system-ui,"Microsoft YaHei",sans-serif}main{max-width:1060px;margin:auto;padding:18px 4% 90px}header,nav,.bar{display:flex;align-items:center;flex-wrap:wrap;gap:10px}header{justify-content:space-between;font-weight:650;letter-spacing:1px}a{color:#96dfcf;text-underline-offset:4px}a,button{touch-action:manipulation}nav a,header a{text-decoration:none}h1,h2,h3,p{margin:8px 0 14px}h1{font-size:clamp(26px,4vw,40px);line-height:1.35}h2{font-size:23px;margin-top:34px}h3{font-size:18px}p{color:#c5d6e7}small,figcaption,label{color:#aec2d5;font-size:14px}b,strong,output{color:#ffcf8f}header small,.code{font:600 13px monospace;color:#8cd8c5;letter-spacing:1px}button,input,select,textarea,nav a{min-width:0;border:1px solid #355169;border-radius:8px;font:inherit;background:#13273b;color:#e1eff9;padding:8px 11px;min-height:44px;line-height:1.45}input,select,textarea{background:#091927;width:100%;font-size:16px}textarea{resize:vertical}button,summary{cursor:pointer}button:hover,nav a:hover,button[aria-pressed=true]{border-color:#78d7bf;color:#98ead6}button:disabled{opacity:.55;cursor:default}button.primary{color:#09271f;background:#8de2c9;font-weight:700}summary{padding:14px 0;color:#e7f3ff;font-weight:600}details{border-top:1px solid #2a4256}details[open]>summary{color:#94dccf}article,.panel,aside{background:#112236;border:1px solid #2c435b;border-radius:15px;padding:18px;margin:14px 0}article h2,.panel h2{margin:0 0 12px}aside{margin:28px 0 14px;position:relative;overflow:hidden;background:linear-gradient(110deg,#193d46,#102339);padding:26px}aside p,aside h1{max-width:71%;position:relative}aside svg{position:absolute;width:37%;bottom:0;right:-3%}.grid,.pair{display:grid;grid-template-columns:1fr 1fr;gap:14px}.grid>* , .pair>*{min-width:0}.guide{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.guide a{font-size:15px}.guide span,summary span{color:#7ccebc;font:14px monospace;margin-right:9px}figure{margin:12px 0;text-align:center;background:#0b1b2b;padding:12px;border-radius:10px}svg{display:block;width:100%;max-height:235px}svg text{fill:#dcecf8;font:14px system-ui}figcaption{margin-top:8px}label{display:block}label input,label select{display:block}output{display:block;margin:9px 0;white-space:pre-wrap;overflow-wrap:anywhere}section,article,details{scroll-margin-top:8px}#sim{background:#102236}.set{border:1px solid #40586e;border-radius:16px;padding:14px;background:linear-gradient(130deg,#203649,#0b1624);box-shadow:inset 0 2px #ffffff12}.lcd{border-radius:8px;color:#152b29;font:600 clamp(17px,3vw,26px)/1.6 monospace;padding:10px;background:linear-gradient(#a1bfab,#c5dcc2);box-shadow:inset 0 2px 8px #122e36aa;margin:10px 0}.lcd small{color:#1a3635;display:block;font:13px/1.6 monospace}.set .bar{justify-content:space-between;gap:5px}.led{display:inline-block;width:10px;height:10px;border-radius:50%;background:#7b8a8c;margin-right:5px}.tx .led{background:#ff8068;box-shadow:0 0 10px coral}.rx .led{background:#68fcd8;box-shadow:0 0 10px aquamarine}.set .grid{gap:8px}.ptt{touch-action:none;user-select:none;-webkit-user-select:none;background:#ffcb85;color:#17252f;width:100%;font-weight:bold;margin:12px 0 0}.ptt:hover{color:#27201a}.tx .ptt{background:#ff9476}.set input[type=range]{padding:0;accent-color:#89dac4}.sticky{position:sticky;top:0;background:#091924f7;padding:9px 12px;z-index:3;border-left:3px solid #82dac6;font-size:14px}.sticky output{margin:0}table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}td,th{text-align:left;border-bottom:1px solid #30455d;padding:6px;font-size:14px}th{color:#93dbcc}td button{font-size:14px;padding:4px;min-height:36px}.freq{overflow:auto;max-height:380px}.freq th{position:sticky;top:0;background:#162b40}.freq button{font-family:monospace;width:100%}.back{position:static;display:inline-block;bottom:14px;right:12px;border-radius:25px;padding:6px 14px;background:#234454;text-decoration:none;z-index:5}#refs a{display:block;margin:12px 0}#plantext{color:#d8ecf4}.tag{color:#ffce88}#matches{font-size:14px}.wide{grid-column:1/-1}
+@media(max-width:660px){main{padding:12px}header{font-size:14px}aside,.panel,article{padding:13px}aside h1,aside p{max-width:100%}aside svg{display:none}.guide{grid-template-columns:1fr 1fr}.guide a,nav a{padding:9px 6px;font-size:14px}.pair{grid-template-columns:1fr}.grid{gap:8px}td,th{padding:4px 2px;font-size:13px}td button{font-size:13px}h2{font-size:20px}.set{padding:10px}.lcd{font-size:21px}figure{padding:6px}.sticky{margin-inline:-8px}.bar button{font-size:14px}}
+@media print{body,main,article,.panel,aside,figure{background:white;color:black;border:none;padding:0}p,small,b,h2,h3,summary,output,figcaption,a,details[open]>summary{color:black}nav,button,.back,.noPrint,header,#sim,aside svg,#search,#matches{display:none}.freq{max-height:none}td button{display:block;background:white;color:black;border:0;min-height:0}#planform{display:none}details{break-inside:avoid}body.plan main>*:not(#plan),body.plan #plan>*:not(output){display:none}body.plan #plan{display:block}body.plan output{font-size:16pt}svg{background:#142335;print-color-adjust:exact}}
+#terrain svg{max-height:260px} .freq button{overflow-wrap:anywhere}.set .wide{margin-top:6px}.set .wide input{letter-spacing:.06em} .set output{font-size:14px} .set .bar strong{white-space:nowrap}#cases button[aria-pressed=true]{background:#215049}#paths b{font-weight:500}
+</style><main id="top"><header><span>Captain Tiger</span><a href="hujia-library.html?section=outdoors">← 虎家 · 户外资料库</a></header>
+<aside><small class="code">FIELD MANUAL　 /　 RADIO</small><h1>户外无线电通信<br>与对讲机使用</h1><p>中国大陆 · 山地徒步与队伍通信<br>从两台手台的双向试呼，到全队的失联预案。</p>
+<svg viewBox="0 0 300 180" aria-hidden="true"><path d="M0 180L82 66 130 127 200 54 300 160V180" fill="#365965"/><path d="M0 180L89 110 139 154 211 89 300 162V180" fill="#183342"/><g stroke="#88e1cb" fill="none" stroke-width="2"><path d="M186 66L200 15 214 70M191 48L211 59M208 48L189 59M183 11Q167 25 183 39M217 11Q233 25 217 39M175 3Q148 25 175 47M225 3Q252 25 225 47"/><circle cx="200" cy="18" r="4" fill="#ffcf86"/></g></svg></aside>
+<nav><a href="#quick">快速试机</a><a href="#ch4">跨品牌调频</a><a href="#sim">双机模拟</a><a href="#freq">频率表</a><a href="#plan">领队通信卡</a><a href="#ch8">紧急处置</a></nav>
+<section id="quick"><h2>出发前的双向试呼</h2>
+<div class="grid"><div><b>01　核实设备</b><p>核对铭牌、地区版、使用权限和说明书。主备信道、集合点、失联时刻写在纸上。无法确认授权的设备先不要发射。</p></div><div><b>02　统一参数</b><p>选择合法的同一套直通信道，核对实际频率、模拟或数字制式。模拟机先关闭双方收发亚音，关闭双守候和声控发射。</p></div><div><b>03　逐向测试</b><p>相隔数米，先听后讲。A 按下 PTT，稍停，报岗位和数字，松键。B 复诵并回报另一组数字，A 再复诵。两向都听清才算通过。</p></div><div><b>04　恢复行进状态</b><p>按计划恢复信令，接上实际要用的耳麦，再测一次。锁键后检查 PTT 能否正常释放。过岔路、翻山脊前复核队尾。</p></div></div></section>
+<div class="bar noPrint"><a href="radio.html" download="户外通信手册.html" id="download">下载离线版</a><button onclick="print()">打印手册</button><a href="#refs">法规与说明书</a></div><small>离线版为单个 HTML 文件。用浏览器打开可查表和模拟，外部资料需联网。通信卡仅在本页生成，离开前请复制或打印。</small>
+<h2 id="catalog">学习目录</h2><nav class="guide" id="guide"></nav><p><input type="search" id="search" placeholder="搜索正文或缩写，如亚音、SQL、泉盛" aria-label="搜索教程"><output id="matches"></output></p><div id="book"></div>
+<section id="lab"><h2>10　操作训练与工具</h2><nav><a href="#sim">双机试呼</a><a href="#freq">查表</a><a href="#terrain">地形</a><a href="#calc">计算</a><a href="#plan">通信卡</a><a href="#quiz">自测</a></nav></section>
+<section id="sim" class="panel"><h2>双机互通模拟器</h2><p>选一个故障场景，分别按住两台机器的 PTT，再修改参数复测。也可点「试呼」自动发一次。展开「手输频率练习」可按中心频率选台。网页不连接真实电台，不调用麦克风。</p>
+<div class="bar" id="cases"></div><p id="mission"></p>
+<div class="sticky" aria-live="polite"><div id="paths"></div><output id="log">待机 · 先试 A，再试 B</output></div>
+<div class="pair" id="rigs"></div><div class="bar"><button id="fix">按 A 同步 B</button><button id="sound" aria-pressed="false">提示音 · 关</button><button id="reset">恢复初始</button></div>
+<small>模拟范围为同频单工，假设信号足够、天线与硬件正常。模拟 FM 使用 20 信道表；数字演示按同协议、相同色码、单一收发组建模，省略时隙、密钥及厂家协议差异。模拟结果不能代替设备核准、许可或实际试呼。</small>
+<details><summary>四台设备的亚音对照实验</summary><p>同一模拟信道，选择发射者。括号中依次为发射亚音、接收要求。音频能打开时显示“可听”。</p><div id="four" class="bar"></div><output id="heard"></output></details></section>
+<section class="panel" id="freq"><h2>公众对讲机信道查询</h2><p>中国大陆 · 国无办〔2025〕1号附件 3。两列使用不同的信道间隔，同行仅表示序号相同。点击频率复制。</p>
+<label>输入频道编号或精确中心频率（MHz）<input id="lookup" inputmode="decimal" placeholder="例如 3 或 409.759375"></label><output id="hit"></output><div class="freq"><table><thead><tr><th>序号</th><th>12.5 kHz</th><th>6.25 kHz</th></tr></thead><tbody id="rows"></tbody></table></div><button id="clear">显示全部</button></section>
+<section class="panel" id="terrain"><h2>地形剖面与直达路径</h2><div class="bar" id="views"></div><figure><svg id="profile" viewBox="0 0 340 162"></svg><figcaption id="explain"></figcaption></figure><label>调整中间山脊的相对高度<input id="ridge" type="range" min="0" max="100" value="75"></label><small>虚线只表示几何路径。模型忽略植被、绕射和反射，无距离刻度，不能用于决定真实站位。</small></section><section class="panel" id="calc"><h2>频率、功率与理想视距</h2><div class="grid"><label>频率<input id="f" type="number" value="409.75"></label><label>单位<select id="unit"><option>MHz</option><option>kHz</option><option>Hz</option><option>GHz</option></select></label><label>功率<input type="number" value="0.5" id="watts"></label><label>单位<select id="pu"><option>W</option><option>mW</option><option>dBm</option></select></label><label>A 离地高度（米）<input type="number" id="ha" value="1.5"></label><label>B 离地高度（米）<input type="number" id="hb" value="1.5"></label></div><output id="answer"></output><small>几何视距约为 3.57 × (√h₁ + √h₂) km，假设光滑球面且忽略大气折射。高度相对共同地表，不能直接填海拔。计算值不代表通话距离或允许功率。</small></section>
+<section id="plan" class="panel"><h2>领队通信卡</h2><div id="planform" class="grid"></div><output id="plantext"></output><div class="bar"><button id="copy" class="primary">复制通信卡</button><button id="print">仅打印通信卡</button><button id="wipe">清空</button></div></section>
+<section class="panel" id="quiz"><h2>现场判断练习</h2><div id="tasks"></div><output id="score"></output><button id="again">重新练习</button></section>
+<section id="refs"><h2>法规与操作资料</h2><small>核对日期 2026 年 12 月 22 日 · 适用于中国大陆。地区规定和固件可能变化，操作前核对最新通知与随机器材手册。</small><a target="_blank" rel="noopener" href="https://www.mee.gov.cn/zcwj/gwywj/202001/t20200109_758392.shtml">中华人民共和国无线电管理条例 ↗</a><a target="_blank" rel="noopener" href="https://www.miit.gov.cn/gyhxxhb/jgsj/cyzcyfgs/bmgz/wxdl/art/2023/art_1e98823e689f42ca9ed14dcb6feec07a.html">中华人民共和国无线电频率划分规定 ↗</a><a target="_blank" rel="noopener" href="https://www.miit.gov.cn/jgsj/wgj/wjfb/art/2025/art_31a0765b521e4dc493262188aea65618.html">国无办〔2025〕1号 · 对讲机频率及技术要求 ↗</a><a target="_blank" rel="noopener" href="https://www.miit.gov.cn/zwgk/zcjd/art/2025/art_a77286a331f04c8ab804eb1799035e9f.html">工信部政策解读 · 许可及过渡安排 ↗</a><a target="_blank" rel="noopener" href="https://www.miit.gov.cn/cms_files/filemanager/1226211233/attach/20252/7231c2fd5dee4bf580c5140c2040fdcd.pdf#page=20">附件 3 · 表 3-1、3-2 与技术要求（PDF 第 20 页起） ↗</a><a target="_blank" rel="noopener" href="https://www.miit.gov.cn/gyhxxhb/jgsj/cyzcyfgs/bmgz/wxdl/art/2024/art_9a2dba77d86942cebd1e9cbacd2d4b20.html">业余无线电台管理办法 ↗</a><a target="_blank" rel="noopener" href="https://baofengtech.com/wp-content/uploads/2020/10/BaoFeng_UV-5R_Manual.pdf#page=13">宝锋 UV-5R 说明书 · BTECH 存档版 ↗</a><a target="_blank" rel="noopener" href="https://github.com/egzumer/uv-k5-firmware-custom/wiki/Radio-operation">泉盛 UV-K5 原版英文说明书 · 第三方存档 ↗</a><a target="_blank" rel="noopener" href="https://www.motorolasolutions.com/content/dam/msi/docs/products/two-way-radios/consumer/t400/talkabout-T400-series-user-guide.pdf#page=1">Motorola Talkabout T400 · 海外版操作参考 ↗</a><a href="https://gxt.hunan.gov.cn/gxt/wxd_ycl/w_bszn_ycl/zcfg_ycl/202502/33589866/files/0c410585472c47b4aa1f42830ded8b81.pdf#page=20">湖南省工信厅存档 · 通知全文与附件 ↗</a></section><a class="back" href="#top">回顶部 ↑</a></main>
+<script>
+const $=id=>document.getElementById(id),all=q=>[...document.querySelectorAll(q)]
+const chapters=[["无线电基础",["声音与无线电波","讲话时，麦克风把声压变化转换成电信号。发射机对音频进行处理，再用它改变载波的某个特征，经功率放大后送到天线。接收端从许多信号中选出所需信号，解调、放大，再由扬声器还原声音。","接收指示灯亮，只能说明设备检测到了某种信号或状态。解调方式不符、接收信令不符、音量过低，都可能让人听不到讲话。"],["频率、周期与波长","频率 f 表示每秒振动次数，周期 T = 1/f。1 MHz = 1,000 kHz = 1,000,000 Hz。409.7500 MHz 与 409.75 MHz 数值相同；409.7500 与 409.7525 MHz 则相差 2.5 kHz。","自由空间波长 λ = c/f，c 约为 3 亿米每秒。以 409.75 MHz 为例，波长约 73 cm，四分之一波长约 18 cm。手台天线可通过加载缩短，外观长度不能直接用来判别工作频率。"],["波段与业务","按频率从低到高，甚低频 VLF 为 3–30 kHz，低频 LF 为 30–300 kHz，中频 MF 为 300 kHz–3 MHz，高频 HF 为 3–30 MHz，甚高频 VHF 为 30–300 MHz，特高频 UHF 为 300 MHz–3 GHz，超高频 SHF 为 3–30 GHz，极高频 EHF 为 30–300 GHz。","手台常把 VHF、UHF 简称为 V 段、U 段。波段名称只描述频率范围；其中可能同时存在不同业务和不同管理要求。150 MHz 与 400 MHz 在管理文件中也可能是整段频谱的简称。"],["调制、带宽与步进","调幅 AM 让载波幅度随信息变化；调频 FM 让瞬时频率随信息变化。日常说的“调频”多指选定中心频率。开了广播 FM 收听功能，不能据此判断手台已进入对讲模式。","STEP 是手动调节的增量，信道间隔是相邻中心频率的距离，占用带宽描述信号实际占用的频谱。W/N 是设备的宽窄带配置。改变 STEP 不会自动改变带宽，也不会增加许可范围。"],["直通、中继与双工","直通时两台设备直接交换信号。同频单工手台轮流说话，松开 PTT 后才能接收。对讲领域也常把这种轮流工作的方式称作半双工。电话式全双工允许双方同时讲话。","常规异频中继在一个频率接收、另一个频率转发。终端上行对应中继输入，下行对应中继输出。两台设成同一中继信道的手台离开覆盖区后，即使相隔几米也可能无法直接通信。"],["模拟与数字","模拟 FM 常在信号逐渐变弱时出现噪声。数字系统将语音编码成数据，纠错能力耗尽后，可能突然断字或静音。数字机有时兼容模拟业务，须核实当前信道的实际模式。","DMR、dPMR 等采用不同空口规范。两个屏幕都显示数字模式也可能无法互通。公网对讲依赖网络与服务平台，通常不能靠输入频率与普通手台直连。"]],["设备类型与结构",["铭牌、地区版与核准","查看机身背面、电池仓和说明书，记录厂商、完整型号、后缀、销售地区和型号核准代码 CMIIT ID。关机后再按说明书拆装电池。到工信部政务服务平台检索“无线电发射设备型号核准”，核对设备类别及核准范围。","外壳相同的不同地区版可能预置完全不同的信道。核准代码说明设备层面的信息，个人操作能力、设台执照和频率许可要分别核实。"],["手台、车台与固定台","手持台把电池、天线和收发机装在一起。车载台依赖车辆供电和天线系统，固定台更重视台址、馈线和供电。使用车台或固定台前要核对执照允许的设备与设置区域。","公网机要确认沿途蜂窝网络覆盖、账号和群组。卫星消息设备与卫星电话的语音能力、订阅、可用地区和天空视野要求各异，出发前用实际设备测试收发。"],["面板与侧键","ANT 为天线，VOL 为音量，CH 为信道选择。PTT 是按住讲话的侧键。MIC 开孔接收语音，SPK 区域负责放音。遮住麦克风会影响对方收到的声音。","MONI 在部分机型上用于暂时打开静噪，另一些机型可由用户定义。侧键长按还可能触发报警，先看说明书。耳麦插头的尺寸相同也可能接线不同，接入后确认没有持续发射。"],["读懂屏幕","箭头通常指当前主行。A/B 切换操作对象，双行显示不保证双接收。双守候经常由一套接收机轮询两个信道，收到信号后可能在其中一路停留。","CT 或 DCS 通常提示信令，H/L 常表示高低功率，N 常表示窄带，± 常与收发频差有关。R 在不同机型上可能表示倒频或接收等状态，结合说明书判断，不能只看图标。"],["电源、附件与携带","使用与设备匹配的天线、电池、充电器及耳麦。可拆天线机型发射前检查连接，固定天线机型保持原状。按说明书要求保持天线与人体的距离，避免抓握天线。","把机器固定在肩带或胸前，避开背包扣具压住侧键的位置。备用电池单独保护触点。行进前做弯腰、转头和穿脱背包测试，确认不会误触 PTT。"]],["频率划分与法规",["军用与民用的管理边界","频率划分把频带列给一种或多种无线电业务，频率指配落实到具体电台或使用安排。军事系统有专门的无线电管理职责。不能按 V 段、U 段或某一条分界线区分军用与民用。","航空、水上、铁路、公安、消防等通信服务于特定业务。公开频率划分表不能作为户外队伍的发射清单。《无线电管理条例》第四十一条对故意收发许可事项之外的信号、传播或利用无意接收的信息作了限制。误听专用通信时停止相关操作，不转发内容。"],["公众、共用、专用","按国无办〔2025〕1号及政策解读，符合要求的公众对讲机免频率使用许可和无线电台执照。共用对讲机免频率使用许可，须办理无线电台执照。专用对讲机通常两项均需办理。设备名称中的“公用”“民用”或“免证”广告词不足以确定类别。","通知针对所列 150 MHz 和 400 MHz 频段的特定设备。共用规划范围为 406.21–407.70 MHz，公众规划范围为 409.75–409.99 MHz。范围端点概述与表内精确中心频点要分开看。不得在区间内自行插入频道。"],["公众信道的两种栅格","附件 3 表 3-1 的 20 个中心频率从 409.7500 MHz 起，每次增加 12.5 kHz；表 3-2 的 40 个中心频率从 409.746875 MHz 起，每次增加 6.25 kHz。两表没有重合的中心频点。模拟公众机按 20 信道表核对，数字技术体制还有相应的两种信道间隔要求。","公众信道共用，使用前先听，遇占用等候或按约定协调换台。附件 3 对模拟和数字公众手持台均规定有效辐射功率（e.r.p.）不大于 0.5 W。它包含天线的影响，不能直接拿发射机面板标称输出功率代替。把一台宽频可编程手台设到表内频率、选择低功率或装上短天线，都不能使它自动获得公众对讲机的免许可资格。"],["业余电台与呼号","我国业余无线电使用涉及 A、B、C 类操作技术能力验证和业余无线电台执照。能力类别、设备范围、频率、发射功率、设台区域与呼号必须结合执照核对。取得操作能力证明后仍需按规定办理设台手续。","业余业务用于符合规定的自我训练、相互通信与技术研究。俱乐部日常经营调度不能借用业余频率。通联时按规定使用核配呼号；“前队”“收队”等岗位名仅供队内识别，不能取代法定呼号。"],["紧急使用与行前核验","《无线电管理条例》第三十七条规定，在危及国家安全、公共安全、生命财产安全等法定紧急情形下，可临时不经批准设置、使用电台，应及时向所在地无线电管理机构报告，紧急情况消除后及时关闭。日常演练、信号不佳不能据此任意占用专用频道。","国无办〔2025〕1号自 2025 年 3 月 1 日施行。自 2026 年 3 月 1 日起，原则上不再受理和审批不符合通知的新频率使用及设台许可申请。存量设备和许可按第十九条过渡安排核实。民用航空器和射电天文台电磁环境保护区域另须遵守相应规定。活动前复核线路所在地区的临时管制和频率使用规定。跨境出行重新核实当地法规。资料依据见页尾，遇设备用途或许可不明时，先向当地无线电管理机构确认。"]],["跨品牌调频实操",["两台不同品牌的核对顺序","第一步，分别确认两台机器允许使用的通信业务，找出共同合法的工作方式。只有频道号的机器查说明书附表或向设备管理员要信道表。若两台没有共同合规配置，换用相同体系的设备。","第二步，明确两台都用直通还是同一个获准中继。直通先确认 A 发射频率等于 B 接收频率，再确认 B 发射频率等于 A 接收频率。核对制式与带宽。第三步，模拟机先关闭双方收发信令再双向试呼，数字机核对协议与组呼。第四步，记录成功配置，接上附件再测。"],["通用可调频手台 · VFO 到 MR","以下适用于有相应权限的操作人和设备。先拿到管理员或执照确认的同频直通参数。退出扫描、双守候及倒频，选主行，进入 VFO。按频率单位输入完整接收频率，核对小数点。若尾数被舍入，先查 STEP、地区版和硬件支持。不要用临近频点代替。","在菜单中确认模拟 FM 或相应数字制式。模拟直通按计划选择 W/N，将 SFT-D 置 OFF，检查没有独立异频发射设置。查 RX 和 TX 实际值。先将收发 CTCSS、DCS 都关掉。选择空白存储位保存，回到 MR 重新读取。已有信道被锁时请管理员处理，避免恢复出厂设置丢失整队参数。"],["宝锋 UV-5R · 经典面板","按 VFO/MR 切换频率与存储频道，A/B 选择主行。经典版本可在 A 行输入所需合法频率。按 MENU，选菜单项，再按 MENU 进入编辑，用上下键选值，MENU 确认，EXIT 退出。","经典版常见菜单有 1 STEP、5 WN、7 TDR、10 R-DCS、11 R-CTCS、12 T-DCS、13 T-CTCS、25 SFT-D、26 OFFSET、27 MEM-CH。先核对名称再按编号操作。存入空白位后回到频道模式，检查主行和发射方向。UV-5R 衍生版本菜单可能不同。"],["泉盛 UV-K5 · 原厂面板","原版说明书中，依次按 F 和 3 在 VFO 与 MR 间切换，F 和 2 切换 A/B 主行。先选主行，再输入获准频率。用 M 进入菜单，按屏幕项目选择接收、发射信令或步进，再用 M 确认，EXIT 退出。","找到收发频差方向、带宽和存储项，逐个核对名称及回读值。UV-K6、不同批次或改版固件不能照搬编号。频率测量或复制功能无法证明对方的许可、协议或完整信道配置。"],["固定信道与无屏设备","小米等按信道选台的机型，查完整型号和地区版本对应的信道表，核对是否为公众信道、自定义组或公网群组。摩托罗拉 Talkabout 等市场版本可能采用不同地区的信道规划。海外说明书只用于辨识操作方式。","无屏旋钮机的“3”可能仅指第三个存储位。向管理员索取该位的收发频率、制式、带宽和信令。若无资料，领队统一配发已核对的设备。不要在陌生预置频道逐个按键试发。"],["混编队伍实操例 · 固定机与可调机","甲机只有 20 个公众信道，乙机显示 40 个频道。先看乙机是否另有获准的 20 信道模拟模式。若有，双方切到同一模拟表，例如表 3-1 第 3 信道 409.7750 MHz，接收和发射亚音先关闭。若乙机只支持 40 信道数字方案，则无法仅靠改频道号解决。","若乙机是宝锋或泉盛的业余手台，不能因为屏幕能输入 409.7750 就按公众机使用。优先换发兼容的合规公众机。若双方是获准在同一业务下通联的可调频设备，则按获准参数操作，先 VFO 验证，保存后切回 MR 双向复测。"],["亚音与单向收听","模拟 CTCSS 随语音发送连续低频音，DCS 使用编码序列。T 表示发出，R 表示接收端要求。A 发 88.5 Hz，B 接收要求 88.5 Hz，则这一向满足条件。若 B 不发亚音，A 要求 88.5 Hz，反向会静音。","接收信令关闭时，在频率和模式匹配、信号足够的条件下，可听到带信令或不带信令的语音。不同品牌的“隐私码 8”可能映射不同，要查实际 Hz 或 DCS 编码及正反极性 N/I。亚音无法加密，也无法阻止别人在同一频率发射。"],["数字互通与中继","先确认同一数字协议。以常规 DMR 组呼为例，除频率外还要核对色码、时隙配置、发射组号、接收组列表和加密配置。不同厂家还可能有专有功能。单呼与组呼的目标地址不同。","经中继通信要有使用权限并核对上下行、接入要求和覆盖。OFFSET 为频差大小，SFT-D 决定方向。中继输入与输出不可混淆。不能把一台中继模式、一台直通模式当成正常配对。"]],["通话规范与复诵",["按键与讲话","先确认当前信道空闲，再按住 PTT，等待设备就绪提示后讲话。没有提示音的模拟机可以稍停再开口。正常音量，麦克风按说明书要求与嘴保持适当距离，略偏向嘴角，避免直接吹气。","一段话只交代一个主要事项。说完立即松手，留出回应和紧急插话的时间。手咪夹在肩带上时先确认实际工作的麦克风位置。"],["呼叫与应答","先叫对方岗位，再说明自己。例：“收队，收队，这里前队，请报告通过木桥的人数，完毕。”对方回应：“前队，这里收队，最后四人已过木桥，完毕。”","“请讲”表示可以继续，“收到”表示已接收，“等待”表示暂缓，“请重复”用于未听清的部分。“完毕”表示交出讲话机会，双方不再有事项时可以说“通话结束”。这些是队内约定。"],["数字、地名与方向","报时间用完整时分，报人数注明统计范围和是否含领队。遇同名岔路，把最后经过的地标、行进方向和下一目标连在一起说。数字逐位读，易混内容可重复一次。","“左边”等相对方向要附带观察方向，例如“面向上游，桥头右侧”。报坐标先说经纬顺序、坐标系和格式。要求接收者原样复诵，再逐项确认。"],["任务闭环","总领队：“中队，在二号岔路等待收队，不继续上行。”中队：“复诵，二号岔路等待收队，暂停上行。”总领队：“正确，汇合后报告。”","收到指令、开始执行和完成任务是三个状态。中队汇合后还要报告实际人数、到达时间及未到人员，指挥者据此更新记录。"],["优先级与隐私","紧急信息优先于位置报告，位置报告优先于普通事务。出现紧急通信时暂停非必要讲话，指定一人协调，避免多人同时呼叫。","公众频道可能有其他使用者。使用岗位和组号，仅传送当前处置所需内容。姓名、证件、详细病史和家属联系方式在条件允许时通过适当的私密渠道提供给救援方。"]],["领队通信组织",["岗位与职责","总领队维护全队状态记录，前队报告路线和前方风险，中队负责衔接与转达，收队确认最后通过者和掉队情况。机动人员处理临时任务，后勤确认车辆与接驳地点。","出发前明确谁可以下达改线和撤退指令，负责人失联时谁接替。岗位移交要报告当前位置、待办任务和最后一次确认的人员数量。"],["队伍规模与分组","小队至少让前后人员明确联络办法。二三十人的队伍可按地形加设中队。四五十人或更多人员可分组，每组由一人集中报数，避免全员同时应答。人数只作安排示例。","多路线或多辆车同时活动，先说路线或车号再说岗位。若分用多个信道，要明确谁保持跨组联系，不能假定一台双守候手台随时都能接到两边消息。"],["集合点与清点","出发前在名单上标明队员、领队和临时离队者，确定统一计数口径。到岔路、山脊、补水点和上车点记录时间、前队位置、收队位置、已到及未到人数。","例如应到 26 人，前组 12 人、中组 9 人、尾组 5 人。核实没有重复计数，再由收队确认最后一人。数字相加正确仍需核对实际名单。"],["主备信道与切换","出发前为每个岗位配发写明主备信道、实际参数、对表时间和会合点的卡片。先在主台点名，再切到备用台验证，最后全员回主台。","需要切换时，说明切换时刻、新信道、守候时长和失败后回主台的时刻。各岗位复诵。无法联系的成员遵守出发前约定，避免各自不断换台。"],["跨山脊与人工转达","队伍拉长前先评估山脊两侧覆盖，在安全且便于停留的位置安排中队。转达时保留原报告人、时间、位置、人数、要求，不把推测补成事实。","例：“前队，这里中队，转收队十点二十报告，尾组五人停在桥北，等待指令。”前队确认后，中队将回复传回收队并记录。接力岗位撤离前也要完成交接。"]],["山区传播与覆盖",["功率与路径损耗","理想自由空间内，接收功率随距离平方反比变化。距离加倍，接收功率约下降 6 dB；发射功率加倍只增加约 3 dB。若其他条件完全相同，功率加倍对应的理想距离倍率约为 1.41。","这只适合解释量级。绕射、地形、天线效率和干扰可能主导结果。实际使用必须遵循设备及许可限制，不要把增加功率当作失联处理流程。"],["视距与菲涅耳区","直接路径附近也有影响接收的传播空间。第一菲涅耳区在两端较细、中部较宽，某点半径约为 √(λ·d₁·d₂/(d₁+d₂))。距离和波长都用米。","肉眼看到对方时，地形、树林或屋顶仍可能侵入该区域，反射与绕射改变信号强弱。几何视距公式只估计地球曲率影响，不包含山体和林木。"],["峡谷、密林与楼宇","山脊遮挡直达路径，信号可能经山脊绕射或山壁反射到达。山谷弯折后，距离很近也会失联。树林的含水量、密度和路径长度都会改变衰减。","在城市、岩壁旁，直达和反射信号可能相互增强或抵消。安全条件允许时，保持同一信道，稍微移动或转身再试。严禁走到崖边或雷雨中的暴露高点试信号。"],["天线方向与身体遮挡","普通手台多使用近似垂直极化的天线。双方保持相近方向，天线远离大面积金属，依说明书保持人体间距。背包内部、水袋和人体会改变辐射与接收条件。","测试时先固定距离和信道，再只改变佩戴位置。记录哪种姿势能完整复诵，避免一次改变位置、信令和功率后无法判断原因。"],["信号表与语音质量","dB 表示比值，dBm 以 1 mW 为参考表示功率。接收灵敏度是在指定测试条件下达到一定质量所需的输入信号。信噪比反映有效信号相对噪声的强弱。","信号格数常由厂家自行映射，干扰也可能点亮信号格。队内可约定“完整清晰、可辨需复诵、断续、无应答”四种报告，附上时间和地点。"]],["应急报告与失联",["紧急通话顺序","先保证自身和队伍安全。用简短呼叫说明紧急程度、位置、事件、受影响人数和所需支援，等接收方确认。保持一名联络员值守，其余人员按分工处置。","在中国大陆，按事件尽快联系 110、119、120 或景区救援。说明回拨号码和可接应地点，遵从接警人员指引。队内手台没有与外部救援自动联网的能力。"],["报告模板","“紧急通信，前队呼叫总领队。十四点十分，二号桥北侧约两百米，沿上行步道。一人摔倒，意识清楚，无法自行行走。已停止行进，需要联系救援。请复诵地点。”","随后根据实际情况补报坐标、呼吸和意识变化、环境风险、已采取措施及现场联络办法。只描述观察到的情况。救援方接听前后都要安排专人保持联络。"],["坐标与位置误差","先说使用的软件、坐标系、经纬顺序和单位。十进制度、度分、度分秒不能直接混读。设备未显示坐标系时如实说明，避免自行标成 WGS84。","有网络时按救援方提供的方式共享定位，补充附近地标、最后通过点及时间。定位点若有明显漂移，说明误差与现场环境。移动后立刻更新位置。"],["失联处置","安全位置停留并清点自己的小组。核对时间、主行、电量、音量、耳麦、主备计划和最近一次通话。按约定时间呼叫，尝试人工转达、电话或短信。","执行预定失联方案并记录每次尝试。发现危险迹象、伤病、失温风险或人员确实失踪时立即升级求助，不等待例行联络窗口。不要擅自拆队搜索或为找信号冒险攀高。"],["备用通信与续航","没有理由假定网络流传的某个频点在任意山区都有人持续值守。行前查清当地景区救援电话、开放情况、蜂窝覆盖和撤离条件，把行程与最晚报平安时间交给留守联系人。","无蜂窝网络路段需提前评估独立的应急通信手段。核实卫星设备服务是否开通、区域是否可用、使用方式和续航。按约定守候，减少无意义长按发射，保留紧急联络电量。"]],["故障诊断",["两边都没反应","先看电源与电量，确认没有持续发射、扫描或选错主行。两机相隔数米，在双方获准的同一信道交换测试口令，分别观察发射和接收状态。","没有接收指示时优先核实频率、制式、异频设置和覆盖。用一台已知正常且参数一致的设备分别与两台试呼，找出异常的一侧。"],["灯亮但无声音","先看音量、耳机和麦克风插头。模拟直通在允许的信道上按说明书临时监听，比较打开静噪前后的差异。降低 SQL 只影响本机静噪门限。","若只在关闭接收信令后听清，核对对方的发射亚音。若只有噪声，检查模式、带宽和干扰。数字机另查组号、色码和接收列表。"],["仅一个方向能听到","把结果写成“A 发 → B 收”和“B 发 → A 收”。前者异常时只检查 A 的发射链与 B 的接收链。先确认对方确实在接收而非同时按住 PTT。","检查 A 的当前发射行、T-CTCS、T-DCS、频差和麦克风。检查 B 的接收频率、R-CTCS、R-DCS、音量及耳机。每次只改一项，测试后记录。"],["丢字、杂音与持续发射","首字丢失时按下 PTT 后稍停再讲，等待数字机提示。声音闷时移开遮挡麦克风的衣领；风噪大时背风讲话。声音失真也要查宽窄带是否一致。","若发射指示常亮，松开 PTT，检查背带挤压、VOX 和手咪。无法停止时关机排查。TOT 用于限制单次发射时长，BCL 可能在信道忙时阻止发射。勿用反复长按验证。"],["锁键、掉电与进水","按说明书检查 LOCK 和工作模式。频道参数不可改可能来自管理配置。先保存现有参数，未经确认不要初始化。低温时若一按发射就关机，优先检查电池余量、触点与电池状态。","受潮进水应停止使用，按机型说明处理。接口未干燥前不要充电。鼓包、破损或异常发热的电池停止使用。优先换用备用机恢复联络。"]]]
+function drawing(i){
+ const line=(d,c='#87decb')=>'<path fill="none" stroke="'+c+'" stroke-width="2" d="'+d+'"/>'
+ const word=(x,y,t)=>'<text text-anchor="middle" x="'+x+'" y="'+y+'">'+t+'</text>'
+ const wave=(y,k)=>line(Array.from({length:321},(_,i)=>(i?'L':'M')+(i+10)+' '+(y+13*Math.sin(i*k)).toFixed(1)).join(' '))
+ const gold='#ffcc87'
+ function route(list,y){return list.map((t,j)=>{let x=46+j*82;return '<rect x="'+(x-36)+'" y="'+(y-20)+'" width="72" height="38" rx="7" fill="#224252"/>'+word(x,y+4,t)+(j<list.length-1?line('M'+(x+36)+' '+y+'h9l-4 -4',gold):'')}).join('')}
+ const parts=[
+ [wave(25,.08)+wave(94,.16)+word(170,61,'相同时间内的振动次数')+word(170,133,'下方频率是上方的两倍'),'频率与周期 · 横轴表示时间'],
+ ['<rect x="120" y="30" width="95" height="119" rx="12" fill="#32465c"/><rect x="130" y="44" width="75" height="34" rx="4" fill="#abd3b8"/>'+line('M134 30V3M181 30V19H201V30M118 57V87M138 94H197M138 101H197M138 108H197M164 128h6',gold)+line('M134 9H77M117 68H71M167 128H70M201 22H255M205 58H269M197 103H250')+word(49,14,'天线')+word(43,73,'PTT')+word(40,133,'麦克风')+word(292,25,'音量')+word(301,63,'显示屏')+word(292,108,'扬声器'),'通用手台结构示意 · 按键位置以机型为准'],
+ [line('M10 43H330M10 107H330')+word(170,21,'20 信道 · 间隔 12.5 kHz')+word(170,146,'40 信道 · 间隔 6.25 kHz')+Array.from({length:8},(_,i)=>line('M'+(30+i*40)+' 91v32',gold)+(i%2?'':line('M'+(50+i*40)+' 28v31'))).join(''),'同一小段频谱中的中心频率 · 上下两排交错'],
+ [word(49,21,'手台 A')+word(291,21,'手台 B')+line('M72 54H267l-8 -6M267 54l-8 6M267 113H72l8 -6M72 113l8 6')+word(40,59,'发射')+word(298,59,'接收')+word(40,118,'接收')+word(298,118,'发射')+word(170,44,'88.5 Hz → 88.5 Hz')+word(170,103,'关闭 → 要求 88.5 Hz')+line('M159 105l20 18M179 105l-20 18',gold),'亚音造成的单向静音 · 频率与模拟模式相同'],
+ [route(['监听','按键','讲话','松键'],41)+route(['接收','复诵','确认','记录'],113),'一方松开发射键后，另一方再应答'],
+ [route(['前队','中队','收队','报人数'],37)+word(170,89,'12 人 ＋ 9 人 ＋ 5 人 ＝ 26 人')+word(170,127,'核对名单 · 确认最后通过者'),'分组清点示例 · 每人仅计一次'],
+ ['<path d="M0 151V104L50 76L90 112L172 24L251 119L302 78L340 100V151" fill="#2b5262"/>'+line('M50 75L302 77',gold)+line('M50 75L172 21L302 77')+word(36,62,'前队')+word(302,63,'收队')+word(172,14,'中队')+word(170,131,'山脊遮挡直达路径'),'人工转达示意 · 安全位置与实际覆盖须现场核实'],
+ [route(['位置','事件','人数','需求'],38)+route(['复诵','接警','接应','更新'],110),'紧急信息先报位置，持续更新变化'],
+ [route(['A 发射','传播','B 接收','扬声器'],40)+word(170,96,'换向时，收发角色同时交换')+word(170,128,'分别记录两次测试的结果'),'按信号方向检查，逐项排除故障']]
+ return '<figure><svg aria-hidden="true" viewBox="0 0 340 155">'+parts[i][0]+'</svg><figcaption>'+parts[i][1]+'</figcaption></figure>'
+}
+chapters.forEach(([title,...items],i)=>{
+ const id='ch'+(i+1)
+ $('guide').innerHTML+='<a href="#'+id+'"><span>0'+(i+1)+'</span>'+title+'</a>'
+ $('book').innerHTML+='<article id="'+id+'"><h2>0'+(i+1)+'　'+title+'</h2>'+drawing(i)+items.map(([t,...ps],j)=>'<details id="'+id+'-'+(j+1)+'"><summary><span>'+(i+1)+'.'+(j+1)+'</span>'+t+'</summary>'+ps.map(p=>'<p>'+p+'</p>').join('')+'<a href="#'+id+'-'+(j+1)+'">本节链接</a>　<a href="#catalog">目录</a></details>').join('')+'</article>'
+})
+$('guide').innerHTML+='<a href="#lab"><span>10</span>操作训练与工具</a>'
+function search(){
+ let q=$('search').value.trim().toLowerCase(),n=0
+ for(let d of all('article details')){d.hidden=!d.textContent.toLowerCase().includes(q);if(!d.hidden)n++;d.open=!!q&&!d.hidden}
+ for(let a of all('article'))a.hidden=!a.querySelector('details:not([hidden])')
+ $('matches').textContent=q?'正文匹配 '+n+' 节':''
+}
+$('search').oninput=search
+function jump(){
+ let t=$(location.hash.slice(1));if(!t)return
+ if(t.closest('article')){$('search').value='';search();if(t.tagName==='DETAILS')t.open=true;else t.querySelector('details').open=true}
+ requestAnimationFrame(()=>t.scrollIntoView())
+}
+onhashchange=jump
+const freq=(size,ch)=>(size==20?((409750000+(ch-1)*12500)/1e6).toFixed(4):((409746875+(ch-1)*6250)/1e6).toFixed(6))
+async function copy(s,out){try{await navigator.clipboard.writeText(s);out.textContent='已复制 '+s.slice(0,18);setTimeout(()=>out.textContent=out.dataset.title||'复制通信卡',1500)}catch{prompt('复制内容',s)}}
+function table(){
+ const q=$('lookup').value.trim(),lines=[]
+ $('rows').innerHTML=''
+ for(let n=1;n<=40;n++){
+ let ok=!q||Number(q)==n, cells=''
+ for(let m of [20,40]){
+ let f=freq(m,n),exact=Number(q)===Number(f)&&n<=m
+ if(exact)ok=true
+ if(q&&n<=m&&(exact||Number(q)==n))lines.push(m+' 信道 · 第 '+n+' 频道　'+f+' MHz')
+ cells+='<td>'+(n>m?'—':'<button data-title="'+f+'" '+(exact?'class="primary"':'')+'>'+f+'</button>')+'</td>'
+ }
+ if(ok)$('rows').innerHTML+='<tr><td>'+n+'</td>'+cells+'</tr>'
+ }
+ $('hit').textContent=q?lines.join('\n')||'未匹配。请核对单位和全部小数位。':''
+}
+$('rows').onclick=e=>{if(e.target.dataset.title)copy(e.target.dataset.title,e.target)}
+$('lookup').oninput=table;$('clear').onclick=()=>{$('lookup').value='';table()};table()
+const tones=['关闭','67.0 Hz','88.5 Hz','100.0 Hz','123.0 Hz','D023N','D023I','D125N']
+const range=(n,start=1)=>Array.from({length:n},(_,i)=>start+i)
+const select=(id,title,options,cls='')=>'<label class="'+cls+'">'+title+'<select id="'+id+'">'+options.map(o=>'<option>'+o+'</option>').join('')+'</select></label>'
+const g=(i,k)=>$(i+k),v=(i,k)=>g(i,k).value
+const radios=['A','B']
+let live='',timer,audio,sound=false
+for(let i of radios){
+ $('rigs').insertAdjacentHTML('beforeend','<section class="set" id="'+i+'"><div class="bar"><strong><i class="led"></i>手台 '+i+'</strong><button id="'+i+'on" aria-pressed="true">开机中</button><button id="'+i+'lock" aria-pressed="false">锁键</button></div><div class="lcd" id="'+i+'lcd"></div><div class="grid">'+select(i+'mode','信道方案',['20 · 模拟','20 · 数字','40 · 数字'])+select(i+'ch','频道 CH',range(20))+select(i+'tx','发射信令 T',tones,'fm')+select(i+'rx','接收要求 R',tones,'fm')+select(i+'cc','色码 CC',range(16,0),'dm')+select(i+'group','通话组',range(8),'dm')+'<label>音量 VOL<input type="range" min="0" max="9" value="5" id="'+i+'vol"></label><button id="'+i+'test">试呼 '+i+'</button></div><details><summary>手输频率练习 · MHz</summary><label>中心频率<input inputmode="decimal" placeholder="例如 409.7750" id="'+i+'mhz"></label><button id="'+i+'apply">按当前方案查找并选台</button><output id="'+i+'status"></output></details><button class="ptt" id="'+i+'ptt">按住讲话 · PTT '+i+'</button></section>')
+}
+function beep(f){
+ if(!sound)return
+ try{audio??=new AudioContext();audio.resume();let o=audio.createOscillator(),gain=audio.createGain();o.frequency.value=f;gain.gain.value=.045;o.connect(gain).connect(audio.destination);o.start();o.stop(audio.currentTime+.09)}catch{}
+}
+const pressed=b=>b.getAttribute('aria-pressed')==='true'
+function toggle(b,s=!pressed(b)){b.setAttribute('aria-pressed',s)}
+function state(i){
+ let mode=v(i,'mode'),n=parseInt(mode),ch=Number(v(i,'ch'))||1
+ return {mode,n,ch,f:freq(n,ch),fm:mode.endsWith('模拟'),on:pressed(g(i,'on')),lock:pressed(g(i,'lock')),vol:+v(i,'vol'),tx:v(i,'tx'),rx:v(i,'rx'),cc:v(i,'cc'),group:v(i,'group')}
+}
+function match(a,b){
+ if(!a.on||!b.on)return '设备关机'
+ if(a.f!==b.f)return '中心频率不同'+(a.n!==b.n?'，检查信道表':'，检查频道')
+ if(a.fm!==b.fm)return '模拟与数字制式不符'
+ if(a.fm&&b.rx!=='关闭'&&a.tx!==b.rx)return '发射信令 '+a.tx+'，接收要求 '+b.rx
+ if(!a.fm&&a.cc!==b.cc)return '色码不同'
+ if(!a.fm&&a.group!==b.group)return '通话组不同'
+ if(!b.vol)return '接收音量为零'
+ return ''
+}
+function paint(){
+ for(let i of radios){
+ let s=state(i),box=$(i),ch=g(i,'ch')
+ if(ch.length!==s.n){ch.innerHTML=range(s.n).map(x=>'<option>'+x+'</option>').join('');ch.value=Math.min(s.ch,s.n);s=state(i)}
+ for(let e of box.querySelectorAll('select'))e.disabled=s.lock||!s.on
+ for(let e of box.querySelectorAll('.fm'))e.hidden=!s.fm
+ for(let e of box.querySelectorAll('.dm'))e.hidden=s.fm
+ g(i,'apply').disabled=s.lock||!s.on
+ g(i,'test').disabled=g(i,'ptt').disabled=!s.on
+ g(i,'on').textContent=s.on?'开机中':'已关机'
+ g(i,'lock').textContent=s.lock?'已锁定':'锁键'
+ const rx=live&&live!==i&&!match(state(live),s)
+ box.classList.toggle('tx',live===i);box.classList.toggle('rx',!!rx)
+ g(i,'lcd').innerHTML=s.on?'<small>'+ (live===i?'TX':rx?'RX':'STBY')+'　CH '+s.ch+'　'+(s.fm?'FM':'DIG')+'　VOL '+s.vol+'</small>'+s.f+' MHz<small>'+(s.fm?'T '+s.tx+'　R '+s.rx:'CC '+s.cc+'　GROUP '+s.group)+'</small>':'POWER OFF'
+ }
+ $('paths').innerHTML=radios.map((i,j)=>{let dest=radios[1-j],err=match(state(i),state(dest));return i+' → '+dest+'　'+(err?'<b>'+err+'</b>':'✓ 可听')}).join('<br>')
+}
+function stop(){clearTimeout(timer);if(live){live='';paint();beep(480)}}
+function talk(i,short){
+ if(live||!state(i).on)return
+ live=i;let dest=i==='A'?'B':'A',err=match(state(i),state(dest))
+ $('log').textContent=i+' 发出「位置确认」 · '+dest+(err?' 未听到，'+err:' 听到「位置确认」')
+ beep(err?280:830);paint();timer=setTimeout(stop,short?950:15000)
+}
+for(let i of radios){
+ for(let k of ['on','lock'])g(i,k).onclick=e=>{stop();toggle(e.target);paint()}
+ g(i,'apply').onclick=()=>{
+  let a=state(i),q=v(i,'mhz').trim()
+  let k=range(a.n).find(n=>Number(freq(a.n,n))===Number(q))
+  let alt=a.n===20?40:20
+  let other=range(alt).find(n=>Number(freq(alt,n))===Number(q))
+  if(!k){g(i,'status').textContent=other?'该值属于 '+alt+' 信道表第 '+other+' 频道。请核实设备方案，当前频道未变。':'不在当前中心频率表中。请核对单位和尾数，当前频道未变。';return}
+  stop();g(i,'ch').value=k;paint();g(i,'status').textContent='已选 CH '+k+' · '+freq(a.n,k)+' MHz';$('log').textContent='已按精确频率设置，请双向试呼'
+ }
+ g(i,'test').onclick=()=>talk(i,true)
+ let p=g(i,'ptt')
+ p.onpointerdown=e=>{if(e.button===0){p.setPointerCapture(e.pointerId);talk(i)}}
+ p.onpointerup=p.onpointercancel=p.onlostpointercapture=()=>{if(live===i)stop()}
+ p.oncontextmenu=e=>e.preventDefault()
+ p.onclick=e=>{if(!e.detail)talk(i,true)}
+}
+window.addEventListener('blur',stop);document.addEventListener('visibilitychange',stop)
+$('rigs').oninput=e=>{if(e.target.id.endsWith('mhz'))return;g(e.target.id[0],'status').textContent='';stop();$('log').textContent='参数已改，重新试呼';paint()}
+$('sound').onclick=e=>{sound=!sound;toggle(e.target,sound);e.target.textContent='提示音 · '+(sound?'开':'关');beep(780)}
+function config(i,settings){
+ g(i,'mhz').value='';g(i,'status').textContent='';toggle(g(i,'on'),true);toggle(g(i,'lock'),false)
+ g(i,'mode').selectedIndex=settings.mode||0;paint()
+ for(let k of ['tx','rx','cc','group'])g(i,k).selectedIndex=settings[k]||0
+ g(i,'ch').value=settings.ch||3;g(i,'vol').value=settings.vol??5
+}
+let cases=[
+ ['单向静音',{tx:2,rx:2},{},'B 能听到 A。检查 B 发出的信令和 A 的接收要求，尝试只改一项恢复双向通话。'],
+ ['同号异频',{mode:1},{mode:2},'两台都显示 3 频道。比较中心频率，再统一为同一个数字信道方案。'],
+ ['模拟与数字',{},{mode:1},'中心频率相同。检查制式是否一致。'],
+ ['编码极性',{tx:5},{rx:6},'D023N 与 D023I 的极性不同，核对发射与接收端。'],
+ ['数字组呼',{mode:1,cc:2,group:1},{mode:1},'依次核对色码和通话组。实际数字机还要核对协议及其他参数。'],
+ ['音量为零',{},{vol:0},'频率和信令相同。检查接收端音量。'],
+ ['双向直通',{},{},'轮流试呼，观察 TX 和 RX 指示。关闭其中一台，再检查两条路径。']]
+function scene(n){stop();all("#cases button").forEach((b,j)=>toggle(b,j===n));let c=cases[n];config('A',c[1]);config('B',c[2]);$('mission').textContent=c[3];$('log').textContent='待机 · '+c[0];paint()}
+cases.forEach((c,n)=>{let b=document.createElement('button');b.textContent=c[0];b.onclick=()=>scene(n);$('cases').append(b)})
+$('reset').onclick=()=>scene(0)
+$('fix').onclick=()=>{
+ stop();let a=state('A'),b=state('B')
+ if(b.lock||!b.on||!a.on){$('log').textContent='先开机并解锁 B';return}
+ config('B',{mode:g('A','mode').selectedIndex,ch:a.ch,tx:tones.indexOf(a.rx),rx:tones.indexOf(a.tx),cc:+a.cc,group:+a.group-1,vol:b.vol})
+ paint();$('log').textContent='B 已按 A 的收发要求配对，音量保留，请复测。'
+}
+scene(0)
+const sets=[[0,0],[2,2],[3,3],[2,0]]
+sets.forEach(([tx,rx],i)=>{
+ let b=document.createElement('button');b.textContent='ABCD'[i]+'（'+tones[tx]+' / '+tones[rx]+'）'
+ b.onclick=()=>$('heard').textContent=sets.map((x,j)=>'ABCD'[j]+(i===j?' 发射':!x[1]||tx===x[1]?' 可听':' 静音')).join('　')
+ $('four').append(b)
+})
+let view=1
+function terrain(){
+ let peak=135-Number($('ridge').value),a=view===2?31:86,b=98,shadow=peak<=(a+b)/2
+ $('profile').innerHTML='<path fill="#2b5760" d="M0 159V'+(a+23)+'L30 '+(a+12)+'L100 140L170 '+peak+'L245 145L310 '+(b+12)+'L340 130V159Z"/><path d="M30 '+a+'L310 '+b+'" stroke="'+(shadow?'#ffad77':'#8edcca')+'" stroke-width="2" stroke-dasharray="5 4"/>'+ (view===3?'<path fill="none" stroke="#8de2c9" stroke-width="2" d="M30 '+a+'L170 '+(peak-12)+'L310 '+b+'"/><text x="145" y="'+(peak-18)+'">转达点</text>':'')+'<text x="20" y="'+(a-9)+'">A</text><text x="302" y="88">B</text><circle cx="30" cy="'+a+'" r="5" fill="#ffd395"/><circle cx="310" cy="'+b+'" r="5" fill="#ffd395"/>'
+ $('explain').textContent=(shadow?'山脊遮挡直达路径。':'直达路径未被山脊遮挡，仍可能存在衰减。')+(view===3?'绿色折线示意由中间人员分别收听并复述。':'')
+}
+;['开阔地','山脊遮挡','高处与谷底','人工转达'].forEach((s,i)=>{let b=document.createElement('button');b.textContent=s;b.onclick=()=>{view=i;$('ridge').value=[5,86,60,86][i];terrain()};$('views').append(b)})
+$('ridge').oninput=terrain;terrain()
+function calc(){
+ const num=id=>$(id).value===''?NaN:+$(id).value
+ const hz=num('f')*[1e6,1e3,1,1e9][$('unit').selectedIndex],p=num('watts'),w=[p,p/1000,10**(p/10)/1000][$('pu').selectedIndex],d=3.57*(Math.sqrt(num('ha'))+Math.sqrt(num('hb')))
+ const fmt=n=>+n.toPrecision(8)
+ $('answer').textContent=[hz>0&&isFinite(hz)?[fmt(hz)+' Hz',fmt(hz/1000)+' kHz',fmt(hz/1e6)+' MHz','波长 '+fmt(299792458/hz)+' m','¼ 波长 '+fmt(74948114.5/hz)+' m'].join(' · '):'请输入正频率',w>0&&isFinite(w)?fmt(w)+' W · '+fmt(1000*w)+' mW · '+fmt(10*Math.log10(w*1000))+' dBm':'检查功率，瓦数应大于零',isFinite(d)?'几何视距 '+d.toFixed(2)+' km':'请输入非负高度'].join('\n')
+}
+$('calc').oninput=calc;calc()
+const fields=['活动与日期','通信负责人及替补','设备型号与制式','前队、中队、收队','主用信道与信令','备用信道与信令','定时联系与对表','切换及回主台时刻','失联会合点与时限','下撤路线与接应点','备用联络方式','紧急求助与留守联系人']
+$('planform').innerHTML=fields.map(t=>'<label>'+t+'<input maxlength="160" autocomplete="off"></label>').join('')
+function plan(){$('plantext').textContent='【户外通信计划】\n'+all('#planform input').map((e,i)=>fields[i]+'　'+(e.value.trim()||'待确认')).join('\n')}
+$('planform').oninput=plan;plan()
+$('wipe').onclick=()=>{if(confirm('清空本次填写内容？')){all('#planform input').forEach(i=>i.value='');plan()}}
+$('copy').onclick=e=>copy($('plantext').textContent,e.target)
+$('print').onclick=()=>{document.body.classList.add('plan');window.print()}
+let previous=[]
+onbeforeprint=()=>{previous=all('article details,article').map(e=>[e,e.open,e.hidden]);for(let [e] of previous){e.hidden=false;if(e.tagName==='DETAILS')e.open=true}}
+onafterprint=()=>{document.body.classList.remove('plan');for(let [e,o,h] of previous){e.hidden=h;if(e.tagName==='DETAILS')e.open=o}}
+const questions=[
+['同为第 3 频道，先查什么？','信道表与实际频率','发射功率','频道编号是索引，映射可不同。'],
+['A 能听见 B，B 听不见 A。先查哪条路径？','B 发与 A 收','A 发与 B 收','按故障方向核对。'],
+['亚音是否提供通话保密？','是','否','关闭接收信令的同频兼容设备仍可能听到语音。'],
+['可编程手台调到公众信道就免证吗？','不能据此判断免证','只要功率低就可以','需核实设备类别和核准要求。'],
+['信号差时应先做什么？','登上暴露的崖顶','在安全地点按预案联络','不得为寻找覆盖而增加风险。'],
+['数字机频率相同，还要检查什么？','仅音量','协议、色码和组呼设置等','具体取决于系统和信道模式。'],
+['换备用台要约定什么？','切换与失败回切时刻','只说频道号','确保未听到通知的岗位也有重联机会。'],
+['功率翻倍，理想自由空间距离也翻倍吗？','不会','会','其他条件相同，距离约为原来的 1.41 倍。']]
+function quiz(){let answers=[]
+ $('tasks').replaceChildren()
+ questions.forEach(([q,a,b,why],i)=>{
+ let div=document.createElement('div');div.innerHTML='<p>'+(i+1)+'　'+q+'</p><div class="bar"><button>'+a+'</button><button>'+b+'</button></div><output></output>'
+ const buttons=[...div.querySelectorAll('button')]
+ buttons.forEach((btn,j)=>btn.onclick=()=>{answers[i]=j===[0,1,1,0,1,1,0,0][i];buttons.forEach(x=>toggle(x,x===btn));div.querySelector('output').textContent=(answers[i]?'正确。':'再想想。')+why;$('score').textContent='已答 '+Object.keys(answers).length+' / 8　答对 '+answers.filter(Boolean).length+' 题'})
+ $('tasks').append(div)})
+ $('score').textContent=''
+}
+$('again').onclick=quiz;quiz()
+if(location.protocol==='file:')$('download').hidden=true
+jump()
+</script></html>
