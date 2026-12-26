@@ -196,7 +196,17 @@
       paint(clip.asset, reduced.matches ? clip.frames[0] : frameAt(clip.frames,clip.times,elapsed), 1);
     }
     root.style.transform = 'translate3d(' + p.x.toFixed(2) + 'px,' + p.y.toFixed(2) + 'px,0)';
-    if (state === 'bounce' && !reduced.matches) {
+    // Give the existing run sprites a small, velocity-aware weight shift. It is
+    // applied to the wrapper only, so the atlas and each authored pose remain
+    // unchanged. Distance-based stridePhase keeps the sway tied to movement
+    // speed at 30, 60 and high-refresh displays.
+    if ((state === 'move' || state === 'brake') && !reduced.matches) {
+      var gaitSpeed = clamp(Math.hypot(p.vx, p.vy) / limits().speed, 0, 1);
+      var gait = Math.sin(stridePhase * Math.PI);
+      var lift = Math.abs(gait) * (1.1 + gaitSpeed * 2.2);
+      var lean = clamp(p.vx / limits().speed, -1, 1) * 1.1;
+      body.style.transform = 'translate3d(0,' + (-lift).toFixed(2) + 'px,0) rotate(' + lean.toFixed(2) + 'deg) scale(' + (1 + gaitSpeed * .012).toFixed(4) + ',' + (1 - gaitSpeed * .012).toFixed(4) + ')';
+    } else if (state === 'bounce' && !reduced.matches) {
       var jump = Math.sin(clamp(elapsed / 650,0,1) * Math.PI);
       body.style.transform = 'translateY(' + (-jump * 20).toFixed(2) + 'px) scale(' + (1 - jump*.035) + ',' + (1 + jump*.035) + ')';
     } else body.style.transform = '';

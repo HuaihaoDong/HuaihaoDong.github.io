@@ -15,6 +15,7 @@
   border-radius: 50%; background: rgba(0,0,0,.22); filter: blur(3px); pointer-events: none;
 }
 .tiger-body { position: absolute; inset: 0; transform-origin: 50% 94%; pointer-events: none; }
+#tiger[data-state="move"] .tiger-body, #tiger[data-state="brake"] .tiger-body { will-change: transform; }
 .tiger-frame {
   position: absolute; inset: 0; display: block; background-repeat: no-repeat;
   transform-origin: 50% 94%; opacity: 0; transition: opacity 150ms ease; pointer-events: none;
