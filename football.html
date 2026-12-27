@@ -222,7 +222,7 @@
   }
 
   function imgHTML(p, alt) {
-    return '<div class="ph-item"><img src="' + p.thumb + '" data-full="' + p.src + '" alt="' + (alt || '') + '" loading="lazy"></div>';
+    return '<div class="ph-item"><img src="' + p.thumb + '" data-full="' + p.src + '" alt="' + (alt || '') + '" loading="lazy" decoding="async"></div>';
   }
 
   function placeholderHTML(n, text) {
@@ -247,7 +247,7 @@
   // 比赛卡片（按正赛/友谊赛分组）
   function matchCardHTML(m) {
     var cover = m.cover
-      ? '<img src="' + m.cover + '" alt="' + m.title + '" loading="lazy">'
+      ? '<img src="' + m.cover + '" alt="' + m.title + '" loading="lazy" decoding="async">'
       : '<div class="cover-ph">封面待补充</div>';
     return '<a class="match-card" href="detail.html?id=' + encodeURIComponent(m.id) + '&data=football-matches.json&back=football.html">'
       + '<div class="mc-cover">' + cover + '</div>'

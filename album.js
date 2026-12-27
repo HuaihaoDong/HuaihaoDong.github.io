@@ -21,7 +21,7 @@
     div.setAttribute('aria-label', '照片预览');
     div.setAttribute('aria-hidden', 'true');
     div.innerHTML = '<div class="lb-stage" id="lbStage">'
-      + '<div class="lb-zoom" id="lbZoom"><img class="lb-img" id="lbImg" alt=""></div>'
+      + '<div class="lb-zoom" id="lbZoom"><img class="lb-img" id="lbImg" alt="" decoding="async"></div>'
       + '<div class="lb-loading" id="lbLoading">加载中…</div>'
       + '<div class="lb-error" id="lbError">图片加载失败 <button type="button" id="retryFull">再试一次</button></div>'
       + '<button class="lb-close" id="lbClose" aria-label="关闭">×</button>'
@@ -145,7 +145,7 @@
       idx+=container._offset;
       seq=container._allPhotos.map(function(p,i){
         var el=document.createElement('img');
-        el.dataset.full=p.src;el.setAttribute('data-preview',p.thumb);el.alt='相册照片 '+(i+1);return el;
+        el.dataset.full=p.src;el.setAttribute('data-preview',p.thumb);el.alt='相册照片 '+(i+1);el.decoding='async';return el;
       });
     }
     open = true;

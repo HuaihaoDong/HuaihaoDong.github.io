@@ -216,7 +216,7 @@
     var start=(pageNo-1)*batchSize;
     var photos = photoList.length
       ? photoList.slice(start,start+batchSize).map(function (p, i) { i+=start;
-          return '<div class="ph-item"><img src="' + p.thumb + '" data-full="' + p.src + '" alt="' + act.title + ' 照片 ' + (i + 1) + '" loading="lazy"></div>';
+          return '<div class="ph-item"><img src="' + p.thumb + '" data-full="' + p.src + '" alt="' + act.title + ' 照片 ' + (i + 1) + '" loading="lazy" decoding="async"></div>';
         }).join('')
       : '<div class="detail-empty">照片待补充</div>';
 

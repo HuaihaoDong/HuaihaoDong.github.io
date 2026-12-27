@@ -139,7 +139,7 @@
       wall.innerHTML = items.map(function (p, i) {
         var thumb = p.thumb || p.src;
         return '<div class="ph-item">'
-          + '<img src="' + thumb + '" data-full="' + p.src + '" alt="健身成果 ' + (i + 1) + '" loading="lazy">'
+          + '<img src="' + thumb + '" data-full="' + p.src + '" alt="健身成果 ' + (i + 1) + '" loading="lazy" decoding="async">'
           + (p.date ? '<div class="ph-date">' + fmtDate(p.date) + '</div>' : '')
           + '</div>';
       }).join('');
