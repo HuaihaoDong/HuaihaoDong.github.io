@@ -162,7 +162,7 @@
       var grooming = assetName === 'groom', running = assetName === 'run' || assetName === 'oldRun';
       var sleepTransition = cover && (assetName === 'sleep' || currentAsset === 'sleep');
       body.classList.toggle('tiger-groom-blend', grooming && smoothGroom && !cover);
-      var crispAction = cover && (assetName === 'actions' || assetName === 'groom' || currentAsset === 'actions' || currentAsset === 'groom');
+      var crispAction = assetName === 'sit' || currentAsset === 'sit' || cover && (assetName === 'actions' || assetName === 'groom' || currentAsset === 'actions' || currentAsset === 'groom');
       for (var layerIndex = 0; layerIndex < layers.length; layerIndex++) {
         // Keep distinct running silhouettes opaque to avoid duplicated paws and outlines.
         layers[layerIndex].style.transitionDuration = running || crispAction ? '0ms' : grooming ? (smoothGroom ? '100ms' : '0ms') : sleepTransition ? '450ms' : '150ms';
