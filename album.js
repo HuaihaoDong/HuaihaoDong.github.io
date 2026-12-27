@@ -191,7 +191,13 @@
         // browsers use for tab management remain untouched.
         if (e.ctrlKey || e.altKey || e.metaKey) return;
         var stops=Array.from(lb.querySelectorAll('button,a')).filter(x=>x.offsetWidth&&getComputedStyle(x).visibility!=='hidden');
-        if(stops.length){e.preventDefault();stops[(stops.indexOf(document.activeElement)+(e.shiftKey?-1:1)+stops.length)%stops.length].focus()}return
+        if(stops.length){
+          e.preventDefault();
+          var current=stops.indexOf(document.activeElement);
+          var next=current<0?(e.shiftKey?stops.length-1:0):(current+(e.shiftKey?-1:1)+stops.length)%stops.length;
+          stops[next].focus();
+        }
+        return
       }
       if (e.ctrlKey || e.altKey || e.shiftKey || e.metaKey) return;
       if (e.key === 'Escape') { e.preventDefault(); closeLightbox(); }
