@@ -186,11 +186,14 @@
 
     document.addEventListener('keydown', function (e) {
       if (!open) return;
-      if (e.ctrlKey || e.altKey || e.shiftKey || e.metaKey) return;
       if(e.key==='Tab'){
+        // Keep Shift+Tab inside the lightbox too. Modifier shortcuts that
+        // browsers use for tab management remain untouched.
+        if (e.ctrlKey || e.altKey || e.metaKey) return;
         var stops=Array.from(lb.querySelectorAll('button,a')).filter(x=>x.offsetWidth&&getComputedStyle(x).visibility!=='hidden');
         if(stops.length){e.preventDefault();stops[(stops.indexOf(document.activeElement)+(e.shiftKey?-1:1)+stops.length)%stops.length].focus()}return
       }
+      if (e.ctrlKey || e.altKey || e.shiftKey || e.metaKey) return;
       if (e.key === 'Escape') { e.preventDefault(); closeLightbox(); }
       else if (e.key === 'ArrowLeft') { e.preventDefault(); step(-1); }
       else if (e.key === 'ArrowRight') { e.preventDefault(); step(1); }
