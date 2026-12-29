@@ -195,7 +195,12 @@
       var clip = clips[state] || clips.idle;
       paint(clip.asset, reduced.matches ? clip.frames[0] : frameAt(clip.frames,clip.times,elapsed), 1);
     }
-    root.style.transform = 'translate3d(' + p.x.toFixed(2) + 'px,' + p.y.toFixed(2) + 'px,0)';
+    // A resting tiger does not need sub-pixel movement. Snap only the sit pose
+    // to device pixels so a fractional travel position cannot soften the face.
+    var pixelRatio = window.devicePixelRatio || 1;
+    var renderX = state === 'sit' ? Math.round(p.x * pixelRatio) / pixelRatio : p.x.toFixed(2);
+    var renderY = state === 'sit' ? Math.round(p.y * pixelRatio) / pixelRatio : p.y.toFixed(2);
+    root.style.transform = 'translate3d(' + renderX + 'px,' + renderY + 'px,0)';
     if (state === 'bounce' && !reduced.matches) {
       var jump = Math.sin(clamp(elapsed / 650,0,1) * Math.PI);
       body.style.transform = 'translateY(' + (-jump * 20).toFixed(2) + 'px) scale(' + (1 - jump*.035) + ',' + (1 + jump*.035) + ')';
